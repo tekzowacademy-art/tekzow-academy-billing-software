@@ -160,53 +160,44 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 .toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px rgba(10,22,94,.3);transform:translateY(20px);opacity:0;visibility:hidden;pointer-events:none;transition:.25s;z-index:60}
 .toast.show{transform:none;opacity:1;visibility:visible}
 
-/* ================= PRINT DOCUMENT (letterhead, reference quotation layout) ================= */
+/* ================= PRINT DOCUMENT (letterhead + exact reference layout, black & white) ================= */
 .doc-wrap{display:flex;flex-direction:column;align-items:center;gap:18px}
-.page{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;box-shadow:0 10px 40px rgba(10,22,94,.14);border-radius:3px;color:#14183a;font-size:10.6px;line-height:1.42;flex:none}
+.page{position:relative;width:210mm;height:297mm;background:#fff;overflow:hidden;box-shadow:0 10px 40px rgba(10,22,94,.14);border-radius:3px;color:#000;flex:none;
+  font-family:Calibri,Carlito,'Segoe UI',Arial,sans-serif;font-size:10.2pt;line-height:1.28}
 .page>.lh{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;z-index:0;pointer-events:none;user-select:none}
-.page>.pc{position:absolute;top:35mm;left:13mm;right:13mm;bottom:29mm;z-index:1;display:block;overflow:hidden}
+.page>.pc{position:absolute;top:34mm;left:13mm;right:13mm;bottom:28mm;z-index:1;display:block;overflow:hidden}
 .page>.pc.col{display:flex;flex-direction:column;padding-bottom:7mm}
-.page .pno{position:absolute;right:14mm;bottom:31mm;font-size:9px;color:#7E86B1;z-index:1}
-.page table.t{width:100%;border-collapse:collapse;table-layout:fixed;background:rgba(255,255,255,.88)}
+.page .pno{position:absolute;right:14mm;bottom:29mm;font-size:8pt;color:#444;z-index:1}
+.page table.t{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff}
 .page table.t+table.t{margin-top:-1px}
-.page .t td,.page .t th{border:1px solid #2b3366;padding:4px 7px;vertical-align:top;word-wrap:break-word}
-.page .t .ttl td{background:var(--navy);color:#fff;text-align:center;font-weight:800;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:6px}
-.page .t .hd td,.page .t td.hd{background:var(--soft);color:var(--navy);font-weight:800;text-align:center;letter-spacing:.04em}
-.page .t td.c{text-align:center;vertical-align:middle}
-.page .t td.val{text-align:center;vertical-align:middle;font-weight:700;color:var(--navy);font-size:11.5px;padding:7px}
-.page .t .vis td{text-align:center;font-weight:700;color:var(--navy);font-style:italic}
-.page .t .vis em{color:var(--primary);font-style:italic}
-.page .t .blk{line-height:1.5}
-.page .t .blk b{font-weight:700;color:var(--navy)}
-.page .t .blk .nm{font-weight:800;color:var(--navy);font-size:11.5px}
-.page .t .ih td{background:var(--primary);color:#fff;font-weight:800;text-align:center;letter-spacing:.06em;font-size:10.5px;border-color:#2b3366}
-.page .t .ir td{padding:8px 7px;height:26px}
-.page .t .ir td.d{text-align:left}
-.page .t .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-.page .t .sum td{font-weight:700;color:var(--navy)}
-.page .t .sum td.lb{text-align:right}
-.page .t .tot td{background:var(--navy);color:#fff;font-weight:800;font-size:11.5px;border-color:#2b3366}
-.page .t .tot .w{color:var(--yellow);text-transform:uppercase;font-size:10px;letter-spacing:.02em}
-.page .t .bal td{color:var(--red)}
-.page .t .note td{text-align:center;font-style:italic;color:#4a4f6a}
-.page .t .terms h4{text-align:center;font-size:11.5px;color:var(--navy);margin:0 0 4px}
+.page .t td{border:1px solid #000;padding:1px 4px;vertical-align:top;word-wrap:break-word;color:#000}
+.page .t td.nb{border-top-color:transparent}
+.page .t .ttl td{text-align:center;font-weight:700;font-size:13.5pt;padding:2px}
+.page .t .b{font-weight:700}
+.page .t .c{text-align:center}
+.page .t .r{text-align:right}
+.page .t .vm{vertical-align:middle}
+.page .t .val{text-align:center;vertical-align:middle;padding:5px 4px}
+.page .t .ih td{font-weight:700}
+.page .t .ir td{height:9.5mm;vertical-align:middle}
+.page .t .ir td.sn{vertical-align:bottom}
+.page .t .ir td.hs{vertical-align:bottom}
+.page .t .ir td.am{vertical-align:top;text-align:center;padding-top:3px}
+.page .t .ir td.ds{vertical-align:top;text-align:center;padding-top:3px}
+.page .t .sum td{padding:0 4px}
+.page .t .sum td.lb{text-align:right;font-weight:700}
+.page .t .sum td.v{text-align:center}
+.page .t .tot td{font-weight:700}
+.page .t .terms{padding:2px 4px}
+.page .t .terms h4{text-align:center;font-weight:400;font-size:10.5pt;margin:0;color:#000;font-family:inherit;line-height:inherit}
 .page .t .terms .tx{white-space:pre-wrap}
-.page .t .sign{vertical-align:bottom;text-align:center}
-.page .t .sign .for{font-weight:700;color:var(--navy);margin-bottom:46px}
-.page .t .sign .line{border-top:1px solid #14183a;padding-top:4px;font-weight:700;color:var(--navy);margin:0 14px}
-.page .ps{width:100%;border-collapse:collapse;margin-top:8px}
-.page .ps th{background:var(--soft);color:var(--navy);text-align:left;padding:4px 6px;border:1px solid #2b3366}
-.page .ps td{padding:4px 6px;border:1px solid #2b3366}
-.page .ps .num{text-align:right}
-.page .ps tr.paid td{color:var(--green);font-weight:700}
-.page .tpage-h{background:var(--navy);color:#fff;text-align:center;font-weight:800;font-size:14px;letter-spacing:.18em;text-transform:uppercase;padding:6px;border:1px solid #2b3366}
-.page .tpage-sub{display:flex;justify-content:space-between;border:1px solid #2b3366;border-top:0;padding:5px 8px;background:var(--soft);color:var(--navy);font-weight:700}
-.page .tpage-body{border:1px solid #2b3366;border-top:0;padding:12px 14px;font-size:11px;line-height:1.6;background:rgba(255,255,255,.88)}
+.page .t .sign{vertical-align:bottom;text-align:right;padding:2px 8px}
+.page .tpage-h{text-align:center;font-weight:700;font-size:13.5pt;border:1px solid #000;padding:2px;color:#000}
+.page .tpage-sub{display:flex;justify-content:space-between;border:1px solid #000;border-top:0;padding:2px 6px}
+.page .tpage-body{border:1px solid #000;border-top:0;padding:6px 8px;background:#fff}
 .page .tpage-body .tx{white-space:pre-wrap}
 .page .tpage-sign{display:flex;justify-content:flex-end;margin-top:auto;padding-top:20px}
-.page .tpage-sign>div{width:62mm;text-align:center}
-.page .tpage-sign .for{font-weight:700;color:var(--navy);margin-bottom:40px}
-.page .tpage-sign .line{border-top:1px solid #14183a;padding-top:4px;font-weight:700;color:var(--navy)}
+.page .tpage-sign>div{text-align:right}
 
 @media print{
   @page{size:A4;margin:0}
@@ -791,7 +782,7 @@ function drawEditor(){
   <div class="grid g2 mt">
     <div class="card"><h3>Terms & Conditions <button class="btn sm" onclick="D.terms=DB.settings.terms;drawEditor()">Reset to default</button></h3>
       <textarea style="min-height:190px" oninput="D.terms=this.value">${esc(D.terms)}</textarea></div>
-    <div class="card"><h3>Payment schedule <label class="ck"><input type="checkbox" ${D.showSchedule?'checked':''} onchange="D.showSchedule=this.checked"> Show on document</label></h3>
+    <div class="card"><h3>Payment schedule <small>For payment tracking (not printed)</small></h3>
       <table class="sched"><tbody id="sched"></tbody></table>
       <label class="f mt">Notes (optional, printed under items)<input value="${esc(D.notes)}" oninput="D.notes=this.value" placeholder="e.g. Project: Corporate website, 8 pages"></label>
     </div>
@@ -885,46 +876,47 @@ function ViewDoc(kind,id){
 function docBlocks(kind,d){
   const inv=kind==='inv', s=DB.settings, co=s.company, b=s.bank, c=client(d.clientId), t=calc(d), half=s.gstRate/2;
   const paid=inv?paidOf(d):0, label=inv?'Invoice':'Quotation';
+  const n2=v=>(Math.round((+v||0)*100)/100).toFixed(2);
+  const dt=v=>{ if(!v) return '—'; const [y,m,dd]=v.split('-'); return `${dd}-${m}-${y}`; };
   const kv=(k,v)=>`${k} : ${esc(v||'')}`;
-  const cg4='<colgroup><col style="width:9%"><col><col style="width:16%"><col style="width:19%"></colgroup>';
+  const cg4='<colgroup><col style="width:12%"><col><col style="width:12%"><col style="width:19%"></colgroup>';
   const row=(inner)=>`<table class="t">${cg4}<tbody>${inner}</tbody></table>`;
+  const r=Math.floor(t.total), p=Math.round((t.total-r)*100);
+  const amountWords = words(r)+(p?' and '+words(p)+' Paise':'')+' ONLY';
 
-  const header = `<table class="t"><colgroup><col style="width:52%"><col style="width:24%"><col style="width:24%"></colgroup><tbody>
+  const header = `<table class="t"><colgroup><col style="width:49%"><col style="width:17.5%"><col style="width:33.5%"></colgroup><tbody>
     <tr class="ttl"><td colspan="3">${inv?'Tax Invoice':'Quotation'}</td></tr>
-    <tr><td rowspan="6" class="blk"><b>From : ${esc(co.name)}</b><br>${kv('Address',co.address)}<br>${kv('GST No',co.gst)}<br>${kv('Email ID',co.email)}<br>${kv('Mobile Number',co.mobile)}<br>${kv('Website',co.website)}</td>
-      <td colspan="2" class="hd">${label}</td></tr>
-    <tr class="hd"><td>Date</td><td>${label} No</td></tr>
-    <tr><td class="val">${fmtD(d.date)}</td><td class="val">${esc(d.no)}</td></tr>
-    <tr class="hd"><td>${inv?'Due Date':'Valid Till'}</td><td>Payment Mode</td></tr>
-    <tr><td class="val">${(inv?d.due:d.valid)?fmtD(inv?d.due:d.valid):'—'}</td><td class="val">${esc(d.paymentMode||s.paymentMode)}</td></tr>
-    <tr class="vis"><td colspan="2">${esc(co.tagline).replace(/Our/,'<em>Our</em>')}</td></tr>
-    <tr><td class="hd" style="text-align:left">TO</td><td colspan="2" class="hd">BANK DETAILS</td></tr>
-    <tr><td class="blk"><span class="nm">${esc(c.name)}</span>${c.contact?`<br>${kv('Contact',c.contact)}`:''}<br>${kv('Address',c.address)}<br>${kv('GST No',c.gst)}<br>${kv('Email ID',c.email)}<br>${kv('Mobile Number',c.mobile)}<br>${kv('Website',c.website)}</td>
-      <td colspan="2" class="blk">${kv('Account Name',b.accName)}<br>${kv('Account No',b.accNo)}<br>${kv('Account Type',b.accType)}<br>${kv('Bank Name',b.bank)}<br>${kv('IFSC Code',b.ifsc)}<br>${kv('Branch',b.branch)}${b.mmid?`<br>${kv('MMID',b.mmid)}`:''}${b.vpa?`<br>${kv('Virtual Payment Address',b.vpa)}`:''}</td></tr>
+    <tr><td>From : ${esc(co.name)}</td><td colspan="2" class="c b">${label}</td></tr>
+    <tr><td rowspan="3">${kv('Address',co.address)}</td><td class="c">Date</td><td class="c">${label} No</td></tr>
+    <tr><td class="val" rowspan="1">${dt(d.date)}</td><td class="val">${esc(d.no)}</td></tr>
+    <tr><td class="c">Due Date</td><td class="c">Payment Mode</td></tr>
+    <tr><td>${kv('GST No',co.gst)}</td><td class="val" rowspan="2">${dt(inv?d.due:d.valid)}</td><td class="val" rowspan="2">${esc(d.paymentMode||s.paymentMode)}</td></tr>
+    <tr><td>${kv('Email ID',co.email)}<br>${kv('Mobile Number',co.mobile)}</td></tr>
+    <tr><td>${kv('Website',co.website)}</td><td colspan="2" class="c">${esc(co.tagline)}</td></tr>
+    <tr><td>TO</td><td colspan="2" class="c b">BANK DETAILS</td></tr>
+    <tr><td>${esc(c.name)}${c.contact?`<br>${kv('Contact',c.contact)}`:''}<br>${kv('Address',c.address)}<br>${kv('GST No',c.gst)}<br>${kv('Email ID',c.email)}<br>${kv('Mobile Number',c.mobile)}<br>${kv('Website',c.website)}</td>
+      <td colspan="2">${kv('Account Name',b.accName)}<br>${kv('Account No',b.accNo)}<br>${kv('Account Type',b.accType)}<br>${kv('Bank Name',b.bank)}<br>${kv('IFSC Code',b.ifsc)}<br>${kv('Branch',b.branch)}${b.mmid?`<br>${kv('MMID',b.mmid)}`:''}${b.vpa?`<br>${kv('Virtual Payment Address',b.vpa)}`:''}</td></tr>
   </tbody></table>`;
 
-  const itemsHead = row(`<tr class="ih"><td>S.NO</td><td>DESCRIPTION</td><td>HSN</td><td>AMOUNT (₹)</td></tr>`);
-  const rows = d.items.map((it,k)=>row(`<tr class="ir"><td class="c">${k+1}</td><td class="d">${esc(it.desc)}</td><td class="c">${esc(it.hsn)}</td><td class="num">${inr2(it.amount)}</td></tr>`));
-  if(d.notes) rows.push(row(`<tr class="ir"><td></td><td colspan="3" style="font-style:italic">${esc(d.notes)}</td></tr>`));
+  const itemsHead = row(`<tr class="ih"><td>S.NO</td><td class="c">DESCRIPTION</td><td class="c">HSN</td><td class="c">AMOUNT</td></tr>`);
+  const rows = d.items.map((it,k)=>row(`<tr class="ir"><td class="sn c">${k+1}</td><td class="ds">${esc(it.desc)}</td><td class="hs c">${esc(it.hsn)}</td><td class="am">${n2(it.amount)}</td></tr>`));
+  if(d.notes) rows.push(row(`<tr class="ir"><td></td><td class="ds" colspan="3">${esc(d.notes)}</td></tr>`));
 
-  let sums = `<tr class="sum"><td colspan="3" class="lb">SubTotal</td><td class="num">${inr2(t.sub)}</td></tr>`;
-  if(d.taxMode==='CGST_SGST') sums += `<tr class="sum"><td colspan="3" class="lb">CGST ${half}%</td><td class="num">${inr2(t.cgst)}</td></tr><tr class="sum"><td colspan="3" class="lb">SGST ${half}%</td><td class="num">${inr2(t.sgst)}</td></tr>`;
-  if(d.taxMode==='IGST') sums += `<tr class="sum"><td colspan="3" class="lb">IGST ${s.gstRate}%</td><td class="num">${inr2(t.igst)}</td></tr>`;
-  sums += `<tr class="tot"><td colspan="2"><span class="w">${rupeeWords(t.total)}</span></td><td style="text-align:right">${inv?'Total Payable':'Total Amount'}</td><td class="num">₹ ${inr2(t.total)}</td></tr>`;
-  if(inv && paid) sums += `<tr class="sum"><td colspan="3" class="lb">Amount Received</td><td class="num">${inr2(paid)}</td></tr><tr class="sum bal"><td colspan="3" class="lb">Balance Due</td><td class="num">${inr2(t.total-paid)}</td></tr>`;
-  sums += `<tr class="note"><td colspan="4">${inv?'This is a Computer Generated Invoice. No Signature is Required.':'This is a Computer Generated Quotation. No Signature is Required.'}</td></tr>`;
+  let sums = `<tr class="sum"><td colspan="3" class="lb">SubTotal</td><td class="v">${n2(t.sub)}</td></tr>`;
+  if(d.taxMode==='CGST_SGST') sums += `<tr class="sum"><td colspan="3" class="lb">CGST&nbsp; ${half}%</td><td class="v">${n2(t.cgst)}</td></tr><tr class="sum"><td colspan="3" class="lb">SGST&nbsp; ${half}%</td><td class="v">${n2(t.sgst)}</td></tr>`;
+  if(d.taxMode==='IGST') sums += `<tr class="sum"><td colspan="3" class="lb">IGST&nbsp; ${s.gstRate}%</td><td class="v">${n2(t.igst)}</td></tr>`;
+  sums += `<tr class="sum tot"><td colspan="2">${amountWords}</td><td class="r" style="white-space:nowrap">Total Payable</td><td class="v">${n2(t.total)}</td></tr>`;
+  if(inv && paid) sums += `<tr class="sum"><td colspan="3" class="lb">Amount Received</td><td class="v">${n2(paid)}</td></tr><tr class="sum"><td colspan="3" class="lb">Balance Due</td><td class="v">${n2(t.total-paid)}</td></tr>`;
+  sums += `<tr class="sum"><td colspan="4" class="c">This is Computer Generated ${inv?'invoice':'quotation'} No Signature is Required</td></tr>`;
   const totals = row(sums);
 
-  let acc=0;
-  const sched = d.showSchedule&&d.milestones.length ? `<table class="ps"><thead><tr><th>Payment Milestone</th><th class="num">%</th><th class="num">Amount (₹)</th>${inv?'<th>Status</th>':''}</tr></thead><tbody>
-    ${d.milestones.map(m=>{const amt=t.total*(+m.pct||0)/100; acc+=amt; const done=inv&&paid>=acc-0.5; return `<tr class="${done?'paid':''}"><td>${esc(m.label)}</td><td class="num">${m.pct}%</td><td class="num">${inr2(amt)}</td>${inv?`<td>${done?'Received':'Pending'}</td>`:''}</tr>`}).join('')}</tbody></table>` : '';
-  const terms = `<table class="t"><colgroup><col style="width:58%"><col></colgroup><tbody><tr>
-    <td class="terms"><h4>Terms And Conditions</h4><div class="tx">${esc(d.terms)}</div>${sched}</td>
-    <td class="sign"><div class="for">For ${esc(co.name.toUpperCase())}</div><div class="line">Authorised Signatory</div></td></tr></tbody></table>`;
+  const terms = `<table class="t"><colgroup><col style="width:49%"><col></colgroup><tbody><tr>
+    <td class="terms"><h4>Terms And Conditions</h4><div class="tx">${esc(d.terms)}</div></td>
+    <td class="sign">Authorised Signatory</td></tr></tbody></table>`;
   const termsPage = `<div class="tpage-h">Terms And Conditions</div>
-    <div class="tpage-sub"><span>${label} No : ${esc(d.no)}</span><span>Date : ${fmtD(d.date)}</span></div>
-    <div class="tpage-body"><div class="tx">${esc(d.terms)}</div>${sched}</div>
-    <div class="tpage-sign"><div><div class="for">For ${esc(co.name.toUpperCase())}</div><div class="line">Authorised Signatory</div></div></div>`;
+    <div class="tpage-sub"><span>${label} No : ${esc(d.no)}</span><span>Date : ${dt(d.date)}</span></div>
+    <div class="tpage-body"><div class="tx">${esc(d.terms)}</div></div>
+    <div class="tpage-sign"><div>Authorised Signatory</div></div>`;
   return {header,itemsHead,rows,totals,terms,termsPage};
 }
 
