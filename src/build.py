@@ -12,7 +12,7 @@ html = (html.replace("{{LOGO_LIGHT}}", b64("logo-light.png"))
             .replace("{{FAVICON}}", b64("favicon.png")))
 (out / "index.html").write_text(html, encoding="utf-8")
 
-for f in ["icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "favicon.png"]:
+for f in ["icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon.png", "favicon.png", "letterhead.jpg"]:
     shutil.copy(src / f, out / f)
 
 manifest = {
@@ -36,7 +36,7 @@ manifest = {
 # Service worker: network-first for the page (so updates show), cache fallback for offline use.
 version = time.strftime("%Y%m%d%H%M%S")
 sw = f"""const CACHE='tekzow-billing-{version}';
-const ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','favicon.png'];
+const ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','favicon.png','letterhead.jpg'];
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();}});
 self.addEventListener('fetch',e=>{{
