@@ -65,6 +65,9 @@ input,select,textarea{border:1px solid var(--line);background:#fff;border-radius
 input:focus,select:focus,textarea:focus{border-color:var(--primary);box-shadow:0 0 0 3px rgba(1,67,235,.12)}
 textarea{resize:vertical;min-height:90px;line-height:1.55}
 .grid{display:grid;gap:16px}
+.grid>*,.f>*{min-width:0}
+.f select,.f input{min-width:0}
+#cl{flex:1;min-width:0}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -154,8 +157,8 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 .modal{background:#fff;border-radius:18px;width:min(640px,100%);padding:26px}
 .modal h2{font-size:20px;margin-bottom:18px}
 .modal .foot{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
-.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px rgba(10,22,94,.3);transform:translateY(120px);transition:.25s;z-index:60}
-.toast.show{transform:none}
+.toast{position:fixed;bottom:24px;right:24px;background:var(--navy);color:#fff;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 10px 30px rgba(10,22,94,.3);transform:translateY(20px);opacity:0;visibility:hidden;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{transform:none;opacity:1;visibility:visible}
 
 /* ================= PRINT DOCUMENT (matches Excel template) ================= */
 .doc-wrap{display:flex;justify-content:center}
@@ -236,7 +239,39 @@ body.locked .app,body.locked .mnav{display:none}
 .side .tools svg{width:16px;height:16px}
 .mtop{display:none}
 .mnav{display:none}
+.mob,.mob-inline,.fab{display:none}
 .hide{display:none!important}
+/* Mobile cards */
+.mlist{flex-direction:column;gap:10px}
+.mcard{display:block;background:#fff;border:1px solid #e7e9f6;border-radius:14px;padding:14px 16px;color:#1d2140;box-shadow:0 1px 2px rgba(10,22,94,.04)}
+.mcard:active{background:#f6f8ff}
+.mcard .l1{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.mcard .no{font-weight:800;color:var(--primary);font-size:14px}
+.mcard .nm{font-weight:700;color:var(--navy);font-size:15px;margin:6px 0 4px;line-height:1.3}
+.mcard .l3{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;color:#7E86B1;font-size:12.5px}
+.mcard .l3 b{color:var(--navy);font-size:17px;font-weight:800;white-space:nowrap}
+.mcard .l4{display:flex;justify-content:space-between;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--green);font-weight:600}
+.mcard .l4 .due{color:var(--red)}
+.mcard .sm{font-size:12.5px;color:#7E86B1}
+.mcard .links{display:flex;flex-direction:column;gap:4px;margin:8px 0;font-size:13.5px;font-weight:600}
+.mcard .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;background:var(--bg);border-radius:10px;padding:10px;margin:6px 0 12px}
+.mcard .stats small{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:#7E86B1;font-weight:700}
+.mcard .stats b{color:var(--navy);font-size:13.5px}
+.mcard .acts{display:flex;gap:8px}.mcard .acts .btn{flex:1;justify-content:center;padding:10px}
+.card .mlist .mcard{box-shadow:none}
+/* FAB + bottom sheet */
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));width:58px;height:58px;border-radius:18px;border:0;background:var(--primary);color:#fff;box-shadow:0 12px 28px rgba(1,67,235,.45);z-index:35;place-items:center;cursor:pointer}
+.fab svg{width:26px;height:26px}
+.sheet{position:fixed;inset:0;background:rgba(2,9,49,.5);z-index:45;display:none;align-items:flex-end}
+.sheet.open{display:flex}
+.sheet .in{background:#fff;width:100%;border-radius:22px 22px 0 0;padding:10px 16px calc(20px + env(safe-area-inset-bottom));animation:up .2s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.5}}
+.sheet .grab{width:42px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 14px}
+.sheet h3{font-size:16px;margin:0 4px 10px}
+.sheet a{display:flex;align-items:center;gap:14px;padding:12px 8px;border-radius:12px;color:#1d2140}
+.sheet a:active{background:var(--soft)}
+.sheet .i{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none}
+.sheet b{display:block;color:var(--navy);font-size:15px}.sheet small{color:#7E86B1}
 
 @media (max-width:1100px){.g4{grid-template-columns:repeat(2,1fr)}.hero .row{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:820px){
@@ -293,8 +328,46 @@ body.locked .app,body.locked .mnav{display:none}
   .modal .g2{grid-template-columns:1fr}
   .doc-wrap{overflow:hidden}
   .toast{left:16px;right:16px;bottom:calc(84px + env(safe-area-inset-bottom));text-align:center}
+
+  /* ---- Mobile rework ---- */
+  .mob{display:block}.mob.mlist{display:flex}.mob-inline{display:inline-flex}.fab{display:grid}
+  .desk,.hide-m{display:none!important}
+  input,select,textarea{font-size:16px;padding:11px 12px}
+  .btn{min-height:44px}
+  .btn.sm{min-height:36px}
+  .topbar{display:block}
+  .topbar p{font-size:13px}
+  .topbar>.actions:not(.bar){margin-top:12px}
+  .card h3{flex-wrap:wrap}
+  .card .mlist{margin:0 -4px}
+  .toolbar{position:sticky;top:calc(50px + env(safe-area-inset-top));z-index:15;background:var(--bg);margin:-6px -14px 12px;padding:6px 14px 8px}
+  .toolbar .search{min-width:0}
+  .ed{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  input[type=date]{-webkit-appearance:none;appearance:none;min-height:46px}
+  .ed .span2,.ed .full-m{grid-column:1 / -1}
+  /* Fixed action bar on editor / document */
+  body.has-bar{padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+  body.has-bar .mnav{display:none}
+  .actions.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;margin:0;background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(10,22,94,.1);padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;flex-wrap:nowrap;gap:8px;align-items:center}
+  .actions.bar .btn{flex:1;justify-content:center;padding:10px 6px;font-size:13.5px;min-width:0}
+  .actions.bar .bt{flex:1.2;line-height:1.15}
+  .actions.bar .bt small{display:block;font-size:10.5px;color:#7E86B1;font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+  .actions.bar .bt b{color:var(--navy);font-size:17px;font-weight:800;white-space:nowrap}
+  .toast{bottom:calc(150px + env(safe-area-inset-bottom))}
+  body.has-bar .toast{bottom:calc(90px + env(safe-area-inset-bottom))}
+  /* Payment schedule rows */
+  .sched,.sched tbody{display:block}
+  .sched tr{display:grid;grid-template-columns:76px 18px 1fr 36px;gap:6px;align-items:center;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .sched td{border:0!important;padding:0!important;width:auto!important}
+  .sched tr td:first-child{grid-column:1 / -1}
+  .sched tr:last-child td:last-child{grid-column:1 / -1}
+  /* Hero tidy */
+  .hero h3{display:block}.hero h3 small{display:block;margin-top:4px}
+  .hero::after{width:140px;height:140px;right:-50px;top:-50px}
+  .preset .btn{flex:1 1 auto;justify-content:center}
+  .doc-wrap{margin:0 -6px}
 }
-@media print{ .doc{zoom:1!important} .mtop,.mnav,.login{display:none!important} body{padding:0!important} }
+@media print{ .doc{zoom:1!important} .mtop,.mnav,.login,.fab,.sheet,.actions.bar{display:none!important} body{padding:0!important} }
 </style>
 </head>
 <body>
@@ -320,6 +393,13 @@ body.locked .app,body.locked .mnav{display:none}
   </main>
 </div>
 <nav class="mnav" id="mnav"></nav>
+<button class="fab hide" id="fab" aria-label="Create new" onclick="fabAction()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></svg></button>
+<div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in">
+  <div class="grab"></div><h3>Create new</h3>
+  <a href="#/invoice/new"><span class="i" style="background:var(--primary)">₹</span><div><b>Invoice</b><small>Tax invoice with GST</small></div></a>
+  <a href="#/quotation/new"><span class="i" style="background:var(--yellow);color:var(--navy)">Q</span><div><b>Quotation</b><small>Website development & more</small></div></a>
+  <a href="javascript:void(0)" onclick="closeSheet();clientModal()"><span class="i" style="background:var(--navy)">+</span><div><b>Client</b><small>Add to client database</small></div></a>
+</div></div>
 
 <div class="login" id="login" style="display:none">
   <div class="box">
@@ -439,8 +519,26 @@ const routes = {dashboard:Dashboard, invoices:Invoices, quotations:Quotations, c
 function render(){
   const [r,...args] = (location.hash.slice(2)||'dashboard').split('/');
   document.querySelectorAll('#nav a, #mnav a').forEach(a=>a.classList.toggle('active', a.dataset.r===r || (a.dataset.r==='invoices'&&(r==='invoice'||(r==='view'&&args[0]==='inv'))) || (a.dataset.r==='quotations'&&(r==='quotation'||(r==='view'&&args[0]==='quo')))));
+  const editing = r==='invoice'||r==='quotation'||r==='view';
+  document.body.classList.toggle('has-bar', editing);
+  const fab=$('#fab'); fab.classList.toggle('hide', !['dashboard','invoices','quotations','clients',''].includes(r) || editing);
+  fab.dataset.r = r||'dashboard';
+  closeSheet();
   (routes[r]||Dashboard)(...args);
   window.scrollTo(0,0);
+}
+function fabAction(){
+  const r=$('#fab').dataset.r;
+  if(r==='invoices') return go('#/invoice/new');
+  if(r==='quotations') return go('#/quotation/new');
+  if(r==='clients') return clientModal();
+  $('#sheet').classList.add('open');
+}
+function closeSheet(){ const s=$('#sheet'); if(s) s.classList.remove('open'); }
+function shareDoc(kind,id){
+  const d=(kind==='inv'?DB.invoices:DB.quotations).find(x=>x.id===id), t=calc(d), c=client(d.clientId), co=DB.settings.company, b=DB.settings.bank;
+  const text=`${kind==='inv'?'Invoice':'Quotation'} ${d.no} from ${co.name}\nTo: ${c.name}\nAmount: ₹${inr2(t.total)} (incl. GST)\n${kind==='inv'?`Due: ${fmtD(d.due)}\n\nBank: ${b.bank}, A/c ${b.accNo}, IFSC ${b.ifsc}\nUPI: ${b.vpa}`:`Valid till: ${fmtD(d.valid)}`}\n\n${co.website} · ${co.mobile}`;
+  navigator.share({title:d.no,text}).catch(()=>{});
 }
 window.addEventListener('hashchange',render);
 const go = h => location.hash = h;
@@ -533,16 +631,30 @@ function Dashboard(){
   </div>`;
 }
 
+/* Mobile card lists */
+function invCards(list){
+  return `<div class="mob mlist">${list.map(i=>{const t=calc(i).total, p=paidOf(i), s=invStatus(i); return `<a class="mcard" href="#/view/inv/${i.id}">
+    <div class="l1"><span class="no">${esc(i.no)}</span><span class="pill ${s.toLowerCase()}">${s}</span></div>
+    <div class="nm">${esc(client(i.clientId).name)}</div>
+    <div class="l3"><span>${fmtD(i.date)} · ${esc(i.service)}</span><b>${inr(t)}</b></div>
+    ${p>0&&t-p>0.5?`<div class="l4"><span>Received ${inr(p)}</span><span class="due">Balance ${inr(t-p)}</span></div>`:''}</a>`}).join('')}</div>`;
+}
+function quoCards(list){
+  return `<div class="mob mlist">${list.map(q=>`<a class="mcard" href="#/view/quo/${q.id}">
+    <div class="l1"><span class="no">${esc(q.no)}</span><span class="pill ${q.status.toLowerCase()}">${q.status}</span></div>
+    <div class="nm">${esc(client(q.clientId).name)}</div>
+    <div class="l3"><span>${fmtD(q.date)} · ${esc(q.service)}</span><b>${inr(calc(q).total)}</b></div></a>`).join('')}</div>`;
+}
 function invTable(list,compact){
   if(!list.length) return '<div class="empty">No invoices yet. <a href="#/invoice/new">Create one</a></div>';
-  return `<div class="${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Invoice</th><th>Client</th>${compact?'':'<th>Service</th><th>Date</th><th>Due</th>'}<th class="r">Amount</th>${compact?'':'<th class="r">Balance</th>'}<th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
+  return invCards(list) + `<div class="desk ${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Invoice</th><th>Client</th>${compact?'':'<th>Service</th><th>Date</th><th>Due</th>'}<th class="r">Amount</th>${compact?'':'<th class="r">Balance</th>'}<th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
   ${list.map(i=>{const t=calc(i).total, s=invStatus(i); return `<tr style="cursor:pointer" onclick="go('#/view/inv/${i.id}')"><td class="no">${esc(i.no)}</td><td>${esc(client(i.clientId).name)}${compact?`<div class="muted">${fmtD(i.date)}</div>`:''}</td>
   ${compact?'':`<td class="muted">${esc(i.service)}</td><td>${fmtD(i.date)}</td><td>${fmtD(i.due)}</td>`}<td class="r">${inr(t)}</td>${compact?'':`<td class="r">${inr(t-paidOf(i))}</td>`}<td><span class="pill ${s.toLowerCase()}">${s}</span></td>
   ${compact?'':`<td class="r" onclick="event.stopPropagation()"><a class="btn sm" href="#/invoice/${i.id}">Edit</a></td>`}</tr>`}).join('')}</tbody></table></div>`;
 }
 function quoTable(list,compact){
   if(!list.length) return '<div class="empty">No quotations yet. <a href="#/quotation/new">Create one</a></div>';
-  return `<div class="${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Quotation</th><th>Client</th>${compact?'':'<th>Service</th><th>Date</th><th>Valid till</th>'}<th class="r">Amount</th><th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
+  return quoCards(list) + `<div class="desk ${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Quotation</th><th>Client</th>${compact?'':'<th>Service</th><th>Date</th><th>Valid till</th>'}<th class="r">Amount</th><th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
   ${list.map(q=>`<tr style="cursor:pointer" onclick="go('#/view/quo/${q.id}')"><td class="no">${esc(q.no)}</td><td>${esc(client(q.clientId).name)}${compact?`<div class="muted">${fmtD(q.date)}</div>`:''}</td>
   ${compact?'':`<td class="muted">${esc(q.service)}</td><td>${fmtD(q.date)}</td><td>${fmtD(q.valid)}</td>`}<td class="r">${inr(calc(q).total)}</td><td><span class="pill ${q.status.toLowerCase()}">${q.status}</span></td>
   ${compact?'':`<td class="r" onclick="event.stopPropagation()"><a class="btn sm" href="#/quotation/${q.id}">Edit</a></td>`}</tr>`).join('')}</tbody></table></div>`;
@@ -551,7 +663,7 @@ function quoTable(list,compact){
 /* ---------- Lists ---------- */
 let F = {q:'',s:''};
 function Invoices(){
-  $('#view').innerHTML = `<div class="topbar"><div><h1>Invoices</h1><p>${DB.invoices.length} tax invoices</p></div><div class="actions"><button class="btn" onclick="exportCSV('inv')">Export CSV</button><a class="btn primary" href="#/invoice/new">${IC.plus}New Invoice</a></div></div>
+  $('#view').innerHTML = `<div class="topbar"><div><h1>Invoices</h1><p>${DB.invoices.length} tax invoices</p></div><div class="actions hide-m"><button class="btn" onclick="exportCSV('inv')">Export CSV</button><a class="btn primary" href="#/invoice/new">${IC.plus}New Invoice</a></div></div>
   <div class="toolbar"><input class="search" placeholder="Search number or client…" value="${esc(F.q)}" oninput="F.q=this.value;drawInv()"><select onchange="F.s=this.value;drawInv()"><option value="">All statuses</option>${['Unpaid','Partial','Paid','Overdue'].map(s=>`<option ${F.s===s?'selected':''}>${s}</option>`).join('')}</select></div><div id="list"></div>`;
   drawInv();
 }
@@ -561,7 +673,7 @@ function drawInv(){
   $('#list').innerHTML=invTable(l);
 }
 function Quotations(){
-  $('#view').innerHTML = `<div class="topbar"><div><h1>Quotations</h1><p>${DB.quotations.length} quotations</p></div><div class="actions"><button class="btn" onclick="exportCSV('quo')">Export CSV</button><a class="btn primary" href="#/quotation/new">${IC.plus}New Quotation</a></div></div>
+  $('#view').innerHTML = `<div class="topbar"><div><h1>Quotations</h1><p>${DB.quotations.length} quotations</p></div><div class="actions hide-m"><button class="btn" onclick="exportCSV('quo')">Export CSV</button><a class="btn primary" href="#/quotation/new">${IC.plus}New Quotation</a></div></div>
   <div class="toolbar"><input class="search" placeholder="Search number or client…" value="${esc(F.q)}" oninput="F.q=this.value;drawQuo()"><select onchange="F.s=this.value;drawQuo()"><option value="">All statuses</option>${['Draft','Sent','Accepted','Rejected','Converted'].map(s=>`<option ${F.s===s?'selected':''}>${s}</option>`).join('')}</select></div><div id="list"></div>`;
   drawQuo();
 }
@@ -580,7 +692,7 @@ function download(text,name,type){ const a=document.createElement('a'); a.href=U
 
 /* ---------- Clients ---------- */
 function Clients(){
-  $('#view').innerHTML = `<div class="topbar"><div><h1>Clients</h1><p>${DB.clients.length} clients in your database</p></div><div class="actions"><a class="btn primary" href="javascript:clientModal()">${IC.plus}Add Client</a></div></div>
+  $('#view').innerHTML = `<div class="topbar"><div><h1>Clients</h1><p>${DB.clients.length} clients in your database</p></div><div class="actions hide-m"><a class="btn primary" href="javascript:clientModal()">${IC.plus}Add Client</a></div></div>
   <div class="toolbar"><input class="search" placeholder="Search clients…" oninput="drawClients(this.value)"></div><div id="list"></div>`;
   drawClients('');
 }
@@ -588,7 +700,14 @@ function drawClients(q){
   q=(q||'').toLowerCase();
   const l=DB.clients.filter(c=>!q||[c.name,c.gst,c.email,c.mobile,c.contact].join(' ').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
   if(!l.length){ $('#list').innerHTML='<div class="tbl-wrap"><div class="empty">No clients found</div></div>'; return; }
-  $('#list').innerHTML=`<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Client</th><th>GST No</th><th>Contact</th><th class="r">Quoted</th><th class="r">Invoiced</th><th class="r">Balance</th><th></th></tr></thead><tbody>
+  const cards = `<div class="mob mlist">${l.map(c=>{const iv=DB.invoices.filter(i=>i.clientId===c.id), qv=DB.quotations.filter(i=>i.clientId===c.id); const t=iv.reduce((s,i)=>s+calc(i).total,0), p=iv.reduce((s,i)=>s+paidOf(i),0);
+    return `<div class="mcard">
+      <div class="l1"><span class="nm" style="margin:0">${esc(c.name)}</span><button class="icon-btn" title="Edit" onclick="clientModal('${c.id}')"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></button></div>
+      ${c.gst?`<div class="sm">GST ${esc(c.gst)}</div>`:''}
+      <div class="links">${c.mobile?`<a href="tel:${esc(c.mobile)}">📞 ${esc(c.mobile)}</a>`:''}${c.email?`<a href="mailto:${esc(c.email)}">✉️ ${esc(c.email)}</a>`:''}</div>
+      <div class="stats"><div><small>Quoted</small><b>${inr(qv.reduce((s,q)=>s+calc(q).total,0))}</b></div><div><small>Invoiced</small><b>${inr(t)}</b></div><div><small>Balance</small><b style="color:${t-p>0.5?'var(--red)':'var(--green)'}">${inr(t-p)}</b></div></div>
+      <div class="acts"><a class="btn sm" href="#/quotation/new/${c.id}">+ Quote</a><a class="btn sm primary" href="#/invoice/new/${c.id}">+ Invoice</a><button class="btn sm danger" onclick="delClient('${c.id}')">Delete</button></div></div>`}).join('')}</div>`;
+  $('#list').innerHTML=cards+`<div class="desk tbl-wrap"><table class="tbl"><thead><tr><th>Client</th><th>GST No</th><th>Contact</th><th class="r">Quoted</th><th class="r">Invoiced</th><th class="r">Balance</th><th></th></tr></thead><tbody>
   ${l.map(c=>{const iv=DB.invoices.filter(i=>i.clientId===c.id), qv=DB.quotations.filter(i=>i.clientId===c.id); const t=iv.reduce((s,i)=>s+calc(i).total,0), p=iv.reduce((s,i)=>s+paidOf(i),0);
   return `<tr><td><b style="color:var(--navy)">${esc(c.name)}</b>${c.contact?`<div class="muted">${esc(c.contact)}</div>`:''}<div class="muted">${esc(c.address)}</div></td><td>${esc(c.gst)||'—'}</td><td>${esc(c.email)}<div class="muted">${esc(c.mobile)}</div></td>
   <td class="r">${inr(qv.reduce((s,q)=>s+calc(q).total,0))}<div class="muted">${qv.length} quote(s)</div></td><td class="r">${inr(t)}<div class="muted">${iv.length} invoice(s)</div></td><td class="r">${inr(t-p)}</td>
@@ -640,10 +759,10 @@ function drawEditor(){
   const inv=KIND==='inv', label=inv?'Invoice':'Quotation';
   $('#view').innerHTML = `
   <div class="topbar"><div><h1>${D.id?'Edit':'New'} ${label}</h1><p>${esc(D.no)}</p></div>
-    <div class="actions"><a class="btn" href="${inv?'#/invoices':'#/quotations'}">Cancel</a>${D.id?`<button class="btn danger" onclick="delDoc()">Delete</button>`:''}<button class="btn" onclick="saveDoc(false)">Save</button><button class="btn primary" onclick="saveDoc(true)">${IC.print}Save & Preview</button></div></div>
+    <div class="actions bar"><div class="bt mob"><small>Total</small><b id="barTotal"></b></div><a class="btn hide-m" href="${inv?'#/invoices':'#/quotations'}">Cancel</a>${D.id?`<button class="btn danger hide-m" onclick="delDoc()">Delete</button>`:''}<button class="btn" onclick="saveDoc(false)">Save</button><button class="btn primary" onclick="saveDoc(true)">${IC.print}<span class="hide-m">Save & </span>Preview</button></div></div>
 
   <div class="card"><h3>Details</h3>
-    <div class="grid g4">
+    <div class="grid g4 ed">
       <label class="f">${label} No<input value="${esc(D.no)}" oninput="D.no=this.value"></label>
       <label class="f">Date<input type="date" value="${D.date}" oninput="D.date=this.value"></label>
       ${inv?`<label class="f">Due date<input type="date" value="${D.due||''}" oninput="D.due=this.value"></label>
@@ -653,8 +772,8 @@ function drawEditor(){
       <label class="f span2">Client
         <div style="display:flex;gap:8px"><select id="cl" onchange="D.clientId=this.value"><option value="">— Select client —</option>${DB.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${D.clientId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
         <button class="btn" type="button" onclick="clientModal(null,id=>{D.clientId=id;drawEditor()})">${IC.plus}New</button></div></label>
-      <label class="f">Service<select onchange="D.service=this.value">${SERVICES.map(x=>`<option ${D.service===x?'selected':''}>${x}</option>`).join('')}</select></label>
-      <label class="f">GST<select onchange="D.taxMode=this.value;drawTotals()">
+      <label class="f full-m">Service<select onchange="D.service=this.value">${SERVICES.map(x=>`<option ${D.service===x?'selected':''}>${x}</option>`).join('')}</select></label>
+      <label class="f full-m">GST<select onchange="D.taxMode=this.value;drawTotals()">
         <option value="CGST_SGST" ${D.taxMode==='CGST_SGST'?'selected':''}>CGST + SGST (${DB.settings.gstRate/2}% + ${DB.settings.gstRate/2}%)</option>
         <option value="IGST" ${D.taxMode==='IGST'?'selected':''}>IGST (${DB.settings.gstRate}%)</option>
         <option value="NONE" ${D.taxMode==='NONE'?'selected':''}>No GST</option></select></label>
@@ -677,14 +796,15 @@ function drawEditor(){
       <table class="sched"><tbody id="sched"></tbody></table>
       <label class="f mt">Notes (optional, printed under items)<input value="${esc(D.notes)}" oninput="D.notes=this.value" placeholder="e.g. Project: Corporate website, 8 pages"></label>
     </div>
-  </div>`;
+  </div>
+  ${D.id?`<div class="mob mt"><button class="btn danger" style="width:100%;justify-content:center" onclick="delDoc()">${IC.trash} Delete ${label.toLowerCase()}</button></div>`:''}`;
   drawItems(); if(inv) drawPayments(); drawSched();
 }
 function drawItems(){
   $('#items').innerHTML = D.items.map((it,k)=>`<tr><td class="sn">${k+1}</td>
     <td><input value="${esc(it.desc)}" placeholder="Description" oninput="D.items[${k}].desc=this.value"></td>
-    <td class="hsn"><input value="${esc(it.hsn)}" oninput="D.items[${k}].hsn=this.value"></td>
-    <td class="amt"><input type="number" min="0" step="0.01" style="text-align:right" value="${it.amount}" oninput="D.items[${k}].amount=this.value===''?'':+this.value;drawTotals()"></td>
+    <td class="hsn"><input value="${esc(it.hsn)}" placeholder="HSN" inputmode="numeric" oninput="D.items[${k}].hsn=this.value"></td>
+    <td class="amt"><input type="number" inputmode="decimal" placeholder="Amount ₹" min="0" step="0.01" style="text-align:right" value="${it.amount}" oninput="D.items[${k}].amount=this.value===''?'':+this.value;drawTotals()"></td>
     <td class="del"><button class="icon-btn" onclick="D.items.splice(${k},1);drawItems()">${IC.trash}</button></td></tr>`).join('');
   drawTotals();
 }
@@ -694,6 +814,7 @@ function addPackage(){
 }
 function drawTotals(){
   const c=calc(D);
+  if($('#barTotal')) $('#barTotal').textContent = inr(c.total);
   $('#totals').innerHTML = `<div><span>Sub Total</span><b>₹ ${inr2(c.sub)}</b></div>
    ${D.taxMode==='CGST_SGST'?`<div><span>CGST ${DB.settings.gstRate/2}%</span><span>₹ ${inr2(c.cgst)}</span></div><div><span>SGST ${DB.settings.gstRate/2}%</span><span>₹ ${inr2(c.sgst)}</span></div>`:''}
    ${D.taxMode==='IGST'?`<div><span>IGST ${DB.settings.gstRate}%</span><span>₹ ${inr2(c.igst)}</span></div>`:''}
@@ -753,10 +874,11 @@ function ViewDoc(kind,id){
   let acc=0;
   $('#view').innerHTML = `
   <div class="topbar no-print"><div><h1>${inv?'Invoice':'Quotation'} ${esc(d.no)} <span class="pill ${st.toLowerCase()}" style="vertical-align:middle;font-size:12px">${st}</span></h1><p>${esc(c.name)} · ${inr(t.total)}${inv?` · Balance ${inr(t.total-paid)}`:''}</p></div>
-    <div class="actions"><a class="btn" href="${inv?'#/invoices':'#/quotations'}">Back</a><a class="btn" href="#/${inv?'invoice':'quotation'}/${d.id}">Edit</a>
-    ${!inv && d.status!=='Converted'?`<button class="btn yellow" onclick="convertQuote('${d.id}')">Convert to Invoice</button>`:''}
-    ${!inv && d.invoiceId?`<a class="btn" href="#/view/inv/${d.invoiceId}">Open Invoice</a>`:''}
-    <button class="btn primary" onclick="printDoc('${esc(d.no)}')">${IC.print}Print / Save PDF</button></div></div>
+    <div class="actions bar"><a class="btn" href="${inv?'#/invoices':'#/quotations'}">Back</a><a class="btn" href="#/${inv?'invoice':'quotation'}/${d.id}">Edit</a>
+    ${!inv && d.status!=='Converted'?`<button class="btn yellow" onclick="convertQuote('${d.id}')">Convert<span class="hide-m"> to Invoice</span></button>`:''}
+    ${!inv && d.invoiceId?`<a class="btn" href="#/view/inv/${d.invoiceId}"><span class="hide-m">Open </span>Invoice</a>`:''}
+    ${navigator.share?`<button class="btn mob-inline" onclick="shareDoc('${kind}','${d.id}')">Share</button>`:''}
+    <button class="btn primary" onclick="printDoc('${esc(d.no)}')">${IC.print}<span class="hide-m">Print / Save </span>PDF</button></div></div>
   <div class="doc-wrap"><div class="doc">
     <div class="dh"><img src="${LOGO}" alt="Tekzow"><div class="tag">Technology. Digital. Growth.<span>${esc(co.website)}</span></div></div>
     <div class="bar">${inv?'TAX INVOICE':'QUOTATION'}</div>
