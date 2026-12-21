@@ -226,6 +226,12 @@ body.locked .app,body.locked .mnav{display:none}
 .side .tools button{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:10px 12px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:10px}
 .side .tools button.inst{background:var(--yellow);color:var(--navy);border-color:var(--yellow)}
 .side .tools svg{width:16px;height:16px}
+.sync{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;border-radius:99px;padding:3px 10px;margin-bottom:10px}
+.side .foot .sync{display:flex;width:max-content}
+.sync[data-s=idle]{display:none!important}
+.sync[data-s=ok]{background:rgba(15,157,88,.18);color:#5fe3a1}
+.sync[data-s=busy]{background:rgba(255,186,37,.18);color:var(--yellow)}
+.sync[data-s=off],.sync[data-s=err]{background:rgba(224,56,62,.2);color:#ff9a9e}
 .mtop{display:none}
 .mnav{display:none}
 .mob,.mob-inline,.fab{display:none}
@@ -271,7 +277,8 @@ body.locked .app,body.locked .mnav{display:none}
   .g4{grid-template-columns:1fr 1fr;gap:12px}
   .mtop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--navy);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;margin:-16px -14px 16px}
   .mtop img{height:30px}
-  .mtop .r{display:flex;gap:6px}
+  .mtop .r{display:flex;gap:6px;align-items:center}
+  .mtop .sync{margin:0;font-size:10.5px;padding:3px 8px}
   .mtop button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:9px;padding:7px 10px;font-weight:600;font-size:12px;cursor:pointer}
   .mtop button.inst{background:var(--yellow);color:var(--navy)}
   .mnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(10,22,94,.08)}
@@ -375,10 +382,10 @@ body.locked .app,body.locked .mnav{display:none}
       <button class="inst hide" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Install app</button>
       <button onclick="logout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Log out</button>
     </div>
-    <div class="foot"><b>Technology. Digital. Growth.</b><br>Data is saved on this device.<br>Back up from Settings.</div>
+    <div class="foot"><span class="sync" data-s="idle"></span><b>Technology. Digital. Growth.</b><br>Data syncs across your devices.</div>
   </aside>
   <main class="main">
-    <div class="mtop"><img src="{{LOGO_LIGHT}}" alt="Tekzow"><div class="r"><button class="inst hide" onclick="installApp()">Install</button><button onclick="logout()">Log out</button></div></div>
+    <div class="mtop"><img src="{{LOGO_LIGHT}}" alt="Tekzow"><div class="r"><span class="sync" data-s="idle"></span><button class="inst hide" onclick="installApp()">Install</button><button onclick="logout()">Log out</button></div></div>
     <div id="view"></div>
   </main>
 </div>
@@ -452,7 +459,7 @@ function seed(){
 let DB;
 try{ DB = JSON.parse(localStorage.getItem(KEY)) }catch(e){}
 if(!DB) { DB = seed(); save(); }
-function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); }
+function save(){ localStorage.setItem(KEY, JSON.stringify(DB)); if(typeof queueSync==='function') queueSync(); }
 
 /* ---------- Helpers ---------- */
 const $ = s => document.querySelector(s);
@@ -981,10 +988,10 @@ function Settings(){
       <label class="f">New password<input id="np1" type="password" autocomplete="new-password"></label>
       <label class="f">Confirm new password<input id="np2" type="password" autocomplete="new-password"></label></div>
       <div class="actions mt"><button class="btn" onclick="changeLogin()">Update login</button></div></div>
-    <div class="card span2"><h3>Backup & restore <small>All data lives in this browser. Export a backup regularly.</small></h3>
+    <div class="card span2"><h3>Backup & restore <small>Data is saved in the cloud database and shared by all your devices. You can also export a backup file.</small></h3>
       <div class="actions"><button class="btn" onclick="download(JSON.stringify(DB,null,2),'tekzow-billing-backup-'+today()+'.json','application/json')">Export backup (JSON)</button>
       <label class="btn">Import backup<input type="file" accept=".json" hidden onchange="importBackup(this.files[0])"></label>
-      <button class="btn danger" onclick="if(confirm('Erase ALL data and restore the sample template data?')){DB=seed();save();render();toast('Reset done')}">Reset to sample data</button></div></div>
+      <button class="btn danger" onclick="if(confirm('Erase ALL data on ALL devices (cloud database) and restore the sample template data? This cannot be undone.')){DB=seed();save();render();toast('Reset done')}">Reset to sample data</button></div></div>
   </div>`;
 }
 function saveSettings(){
@@ -1013,41 +1020,140 @@ const _ViewDoc = ViewDoc; ViewDoc = function(...a){ _ViewDoc(...a); fitDoc(); };
 window.addEventListener('beforeprint',()=>{ document.querySelectorAll('.page').forEach(p=>p.style.zoom=''); });
 window.addEventListener('afterprint',fitDoc);
 
-/* ---------- Login ---------- */
+/* ---------- Login (checked on the server) ---------- */
 const AUTH_DEFAULT = {user:'TEKZOW', hash:'a624319ec66719dd1c72fcebb0952f4c3cfa1f5a095b9bac0b19f4d319dc8284'};
-const SKEY='tekzow-session';
-const authCfg = () => DB.settings.auth || AUTH_DEFAULT;
+const SKEY='tekzow-session', OKEY='tekzow-offline-auth';
+const authCfg = () => ({user: localStorage.getItem('tekzow-user') || 'TEKZOW'});
 async function sha256(t){
   if(!(window.crypto&&crypto.subtle)) throw new Error('Open the app over https (or localhost) to sign in.');
   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
   return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');
 }
-function sessionOk(){
-  try{ const s=JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)); return s && s.h===authCfg().hash && s.exp>Date.now(); }catch(e){ return false; }
-}
+function session(){ try{ const s=JSON.parse(localStorage.getItem(SKEY)||sessionStorage.getItem(SKEY)); return s && s.exp>Date.now() ? s : null; }catch(e){ return null; } }
+function sessionOk(){ return !!session(); }
+function setSession(t,keep,days){ const s=JSON.stringify({t, exp:Date.now()+(days||(keep?30:1))*864e5}); localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); (keep?localStorage:sessionStorage).setItem(SKEY,s); }
 function lock(){ document.body.classList.add('locked'); $('#login').style.display='flex'; setTimeout(()=>$('#loginForm [name=u]').focus(),50); }
-function unlock(){ document.body.classList.remove('locked'); $('#login').style.display='none'; render(); }
+function unlock(){ document.body.classList.remove('locked'); $('#login').style.display='none'; render(); syncNow(); }
+async function api(path,opts={}){
+  const s=session(); const headers={'Content-Type':'application/json'};
+  if(s&&s.t&&s.t!=='offline') headers.Authorization='Bearer '+s.t;
+  const r=await fetch('/api/'+path,{...opts,headers,cache:'no-store'});
+  let j={}; try{ j=await r.json(); }catch(e){}
+  if(!r.ok){ const err=new Error(j.error||('Server error '+r.status)); err.status=r.status; throw err; }
+  return j;
+}
 $('#loginForm').addEventListener('submit', async e=>{
   e.preventDefault(); const f=new FormData(e.target); $('#loginErr').textContent='';
+  const u=String(f.get('u')).trim(), p=f.get('p'), keep=!!f.get('keep');
+  const btn=e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Signing in…';
   try{
-    const h=await sha256(f.get('p'));
-    if(String(f.get('u')).trim().toUpperCase()!==authCfg().user.toUpperCase() || h!==authCfg().hash){ $('#loginErr').textContent='Incorrect username or password'; return; }
-    const keep=f.get('keep'), s=JSON.stringify({h, exp:Date.now()+(keep?30:1)*864e5});
-    (keep?localStorage:sessionStorage).setItem(SKEY,s);
+    const j=await api('login',{method:'POST',body:JSON.stringify({u,p,keep})});
+    setSession(j.token,keep); localStorage.setItem('tekzow-user',j.user);
+    localStorage.setItem(OKEY, JSON.stringify({user:j.user, hash:await sha256(p)}));
     e.target.reset(); unlock();
-  }catch(err){ $('#loginErr').textContent=err.message; }
+  }catch(err){
+    if(err.status===401){ $('#loginErr').textContent=err.message; }
+    else {
+      // Server unreachable (offline) or database not set up: allow the last known login on this device.
+      try{
+        const a=JSON.parse(localStorage.getItem(OKEY)||'null')||AUTH_DEFAULT;
+        if(u.toUpperCase()===a.user.toUpperCase() && (await sha256(p))===a.hash){ setSession('offline',keep); e.target.reset(); unlock(); toast('Signed in offline — changes will sync when you sign in online'); }
+        else $('#loginErr').textContent = err.status===503 ? 'Database not set up on server yet' : 'No internet connection, and this login has not been used on this device yet';
+      }catch(x){ $('#loginErr').textContent=x.message; }
+    }
+  }finally{ btn.disabled=false; btn.textContent='Sign in'; }
 });
-function logout(){ localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); $('#view').innerHTML=''; lock(); }
+function logout(){ localStorage.removeItem(SKEY); sessionStorage.removeItem(SKEY); $('#view').innerHTML=''; setSync('idle'); lock(); }
 async function changeLogin(){
   const u=$('#nu').value.trim(), p1=$('#np1').value, p2=$('#np2').value, cur=$('#cp').value;
-  if((await sha256(cur))!==authCfg().hash) return alert('Current password is incorrect.');
-  if(!u) return alert('Enter a username.');
-  if(p1.length<6) return alert('New password must be at least 6 characters.');
   if(p1!==p2) return alert('New passwords do not match.');
-  DB.settings.auth={user:u, hash:await sha256(p1)}; save();
-  localStorage.setItem(SKEY, JSON.stringify({h:DB.settings.auth.hash, exp:Date.now()+30*864e5}));
-  toast('Login updated'); Settings();
+  try{
+    const j=await api('password',{method:'POST',body:JSON.stringify({current:cur,user:u,password:p1})});
+    setSession(j.token,true); localStorage.setItem('tekzow-user',j.user);
+    localStorage.setItem(OKEY, JSON.stringify({user:j.user, hash:await sha256(p1)}));
+    toast('Login updated on all devices'); Settings();
+  }catch(err){ alert(err.message); }
 }
+
+/* ---------- Cloud sync (Supabase via /api) ---------- */
+const LKEY='tekzow-synced';
+let syncTimer=null, syncing=false, syncAgain=false;
+function toRecords(db){
+  const m={};
+  const st={...db.settings}; delete st.auth;
+  m['settings:main']={kind:'settings',id:'main',data:st};
+  db.clients.forEach(x=>m['client:'+x.id]={kind:'client',id:x.id,data:x});
+  db.invoices.forEach(x=>m['invoice:'+x.id]={kind:'invoice',id:x.id,data:x});
+  db.quotations.forEach(x=>m['quotation:'+x.id]={kind:'quotation',id:x.id,data:x});
+  return m;
+}
+const lastSynced=()=>{ try{ return JSON.parse(localStorage.getItem(LKEY)||'null'); }catch(e){ return null; } };
+function setSync(state,msg){
+  document.querySelectorAll('.sync').forEach(el=>{ el.dataset.s=state; el.textContent = msg || ({ok:'✓ Saved to cloud',busy:'Saving…',off:'Offline – will sync',err:'Sync problem',idle:''}[state]); el.title = msg||''; });
+}
+function queueSync(){ const s=session(); if(!s||s.t==='offline'){ if(s) setSync('off','Offline mode – sign in online to sync'); return; } setSync('busy'); clearTimeout(syncTimer); syncTimer=setTimeout(syncNow,700); }
+async function push(){
+  const last=lastSynced()||{}, cur=toRecords(DB), up=[], del=[];
+  for(const k in cur){ const j=JSON.stringify(cur[k].data); if(last[k]!==j) up.push(cur[k]); }
+  for(const k in last){ if(!cur[k]){ const [kind,id]=k.split(':'); del.push({kind,id}); } }
+  if(!up.length && !del.length) return false;
+  await api('records',{method:'POST',body:JSON.stringify({upserts:up,deletes:del})});
+  const next={}; for(const k in cur) next[k]=JSON.stringify(cur[k].data);
+  localStorage.setItem(LKEY,JSON.stringify(next));
+  return true;
+}
+function fromRows(rows){
+  const db={settings:{...DB.settings},clients:[],invoices:[],quotations:[]};
+  rows.forEach(r=>{ if(r.kind==='settings') db.settings={...db.settings,...r.data}; else if(r.kind==='client') db.clients.push(r.data); else if(r.kind==='invoice') db.invoices.push(r.data); else if(r.kind==='quotation') db.quotations.push(r.data); });
+  return db;
+}
+async function syncNow(){
+  const s=session(); if(!s) return; if(s.t==='offline'){ setSync('off','Offline mode – sign in online to sync'); return; }
+  if(syncing){ syncAgain=true; return; }
+  syncing=true; setSync('busy','Syncing…');
+  try{
+    const first=!lastSynced();
+    if(first){
+      // First sync on this device: merge local data into the cloud without duplicating what is already there.
+      const {rows}=await api('records');
+      if(rows.length){
+        const server=fromRows(rows);
+        const has=(arr,x,key)=>arr.some(y=>String(y[key]||'').trim().toLowerCase()===String(x[key]||'').trim().toLowerCase());
+        const idMap={};
+        DB.clients.forEach(c=>{ const m=server.clients.find(y=>y.name.trim().toLowerCase()===c.name.trim().toLowerCase()); if(m) idMap[c.id]=m.id; else server.clients.push(c); });
+        const fix=d=>({...d,clientId:idMap[d.clientId]||d.clientId});
+        DB.invoices.forEach(i=>{ if(!has(server.invoices,i,'no')) server.invoices.push(fix(i)); });
+        DB.quotations.forEach(q=>{ if(!has(server.quotations,q,'no')) server.quotations.push(fix(q)); });
+        const serverMap={}; rows.forEach(r=>serverMap[r.kind+':'+r.id]=JSON.stringify(r.data));
+        localStorage.setItem(LKEY,JSON.stringify(serverMap));
+        DB=server; localStorage.setItem(KEY,JSON.stringify(DB));
+      } else localStorage.setItem(LKEY,'{}');
+    }
+    await push();
+    const {rows}=await api('records');
+    const fresh=fromRows(rows);
+    const changed=JSON.stringify(toRecords(fresh))!==JSON.stringify(toRecords(DB));
+    const map={}; rows.forEach(r=>map[r.kind+':'+r.id]=JSON.stringify(r.data));
+    localStorage.setItem(LKEY,JSON.stringify(map));
+    if(changed){
+      const editing=/^#\/(invoice|quotation)\//.test(location.hash)||$('#modal').classList.contains('open')||/^#\/settings/.test(location.hash);
+      DB=fresh; localStorage.setItem(KEY,JSON.stringify(DB));
+      if(!editing && !document.body.classList.contains('locked')) render();
+    }
+    setSync('ok');
+  }catch(err){
+    if(err.status===401){ toast(err.message); logout(); }
+    else if(err.status===503) setSync('err','Database not set up on server');
+    else setSync(navigator.onLine?'err':'off', navigator.onLine?('Sync problem – will retry'):undefined);
+  }finally{
+    syncing=false;
+    if(syncAgain){ syncAgain=false; syncNow(); }
+  }
+}
+addEventListener('online',()=>syncNow());
+addEventListener('offline',()=>setSync('off'));
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') syncNow(); });
+setInterval(()=>{ if(document.visibilityState==='visible' && !document.body.classList.contains('locked')) syncNow(); }, 45000);
 
 /* ---------- Install (PWA) ---------- */
 let deferredPrompt=null;
