@@ -913,12 +913,12 @@ function docBlocks(kind,d){
   const header = `<table class="t"><colgroup><col style="width:49%"><col style="width:17.5%"><col style="width:33.5%"></colgroup><tbody>
     <tr class="ttl"><td colspan="3">${inv?'Tax Invoice':'Quotation'}</td></tr>
     <tr><td>From : ${esc(co.name)}</td><td colspan="2" class="c b">${label}</td></tr>
-    <tr><td rowspan="3">${kv('Address',co.address)}</td><td class="c">Date</td><td class="c">${label} No</td></tr>
+    <tr><td rowspan="6">${[kv('Address',co.address), co.gst&&kv('GST No',co.gst), co.email&&kv('Email ID',co.email), co.mobile&&kv('Mobile Number',co.mobile), co.website&&kv('Website',co.website)].filter(Boolean).join('<br>')}</td><td class="c">Date</td><td class="c">${label} No</td></tr>
     <tr><td class="val" rowspan="1">${dt(d.date)}</td><td class="val">${esc(d.no)}</td></tr>
     <tr><td class="c">Due Date</td><td class="c">Payment Mode</td></tr>
-    <tr><td>${kv('GST No',co.gst)}</td><td class="val" rowspan="2">${dt(inv?d.due:d.valid)}</td><td class="val" rowspan="2">${esc(d.paymentMode||s.paymentMode)}</td></tr>
-    <tr><td>${kv('Email ID',co.email)}<br>${kv('Mobile Number',co.mobile)}</td></tr>
-    <tr><td>${kv('Website',co.website)}</td><td colspan="2" class="c">${esc(co.tagline)}</td></tr>
+    <tr><td class="val" rowspan="${co.tagline?2:3}">${dt(inv?d.due:d.valid)}</td><td class="val" rowspan="${co.tagline?2:3}">${esc(d.paymentMode||s.paymentMode)}</td></tr>
+    <tr></tr>
+    <tr>${co.tagline?`<td colspan="2" class="c">${esc(co.tagline)}</td>`:''}</tr>
     <tr><td>TO</td><td colspan="2" class="c b">BANK DETAILS</td></tr>
     <tr><td>${esc(c.name)}${c.contact?`<br>${kv('Parent / Guardian',c.contact)}`:''}${c.address?`<br>${kv('Address',c.address)}`:''}<br>${kv('Mobile Number',c.mobile)}${c.email?`<br>${kv('Email ID',c.email)}`:''}</td>
       <td colspan="2">${kv('Account Name',b.accName)}<br>${kv('Account No',b.accNo)}<br>${kv('Account Type',b.accType)}<br>${kv('Bank Name',b.bank)}<br>${kv('IFSC Code',b.ifsc)}<br>${kv('Branch',b.branch)}${b.mmid?`<br>${kv('MMID',b.mmid)}`:''}${b.vpa?`<br>${kv('Virtual Payment Address',b.vpa)}`:''}</td></tr>
@@ -1095,8 +1095,10 @@ async function changeLogin(){
 }
 
 /* ---------- Cloud sync (Supabase via /api) ---------- */
-const LKEY='tzacademy-synced';
-let syncTimer=null, syncing=false, syncAgain=false;
+const LKEY='tzacademy-synced-v2';
+let syncTimer=null, syncing=false, syncAgain=false, pendingFresh=false;
+// Stable JSON (sorted keys): the database reorders object keys, so plain JSON.stringify never matches and every sync would re-upload everything.
+const canon=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x)?Object.keys(x).sort().reduce((o,kk)=>(o[kk]=x[kk],o),{}):x);
 function toRecords(db){
   const m={};
   const st={...db.settings}; delete st.auth;
@@ -1113,11 +1115,11 @@ function setSync(state,msg){
 function queueSync(){ const s=session(); if(!s||s.t==='offline'){ if(s) setSync('off','Offline mode – sign in online to sync'); return; } setSync('busy'); clearTimeout(syncTimer); syncTimer=setTimeout(syncNow,700); }
 async function push(){
   const last=lastSynced()||{}, cur=toRecords(DB), up=[], del=[];
-  for(const k in cur){ const j=JSON.stringify(cur[k].data); if(last[k]!==j) up.push(cur[k]); }
+  for(const k in cur){ const j=canon(cur[k].data); if(last[k]!==j) up.push(cur[k]); }
   for(const k in last){ if(!cur[k]){ const [kind,id]=k.split(':'); del.push({kind,id}); } }
   if(!up.length && !del.length) return false;
   await api('records',{method:'POST',body:JSON.stringify({upserts:up,deletes:del})});
-  const next={}; for(const k in cur) next[k]=JSON.stringify(cur[k].data);
+  const next={}; for(const k in cur) next[k]=canon(cur[k].data);
   localStorage.setItem(LKEY,JSON.stringify(next));
   return true;
 }
@@ -1143,7 +1145,7 @@ async function syncNow(){
         const fix=d=>({...d,clientId:idMap[d.clientId]||d.clientId});
         DB.invoices.forEach(i=>{ if(!has(server.invoices,i,'no')) server.invoices.push(fix(i)); });
         DB.quotations.forEach(q=>{ if(!has(server.quotations,q,'no')) server.quotations.push(fix(q)); });
-        const serverMap={}; rows.forEach(r=>serverMap[r.kind+':'+r.id]=JSON.stringify(r.data));
+        const serverMap={}; rows.forEach(r=>serverMap[r.kind+':'+r.id]=canon(r.data));
         localStorage.setItem(LKEY,JSON.stringify(serverMap));
         DB=server; localStorage.setItem(KEY,JSON.stringify(DB));
       } else localStorage.setItem(LKEY,'{}');
@@ -1151,13 +1153,15 @@ async function syncNow(){
     await push();
     const {rows}=await api('records');
     const fresh=fromRows(rows);
-    const changed=JSON.stringify(toRecords(fresh))!==JSON.stringify(toRecords(DB));
-    const map={}; rows.forEach(r=>map[r.kind+':'+r.id]=JSON.stringify(r.data));
-    localStorage.setItem(LKEY,JSON.stringify(map));
-    if(changed){
-      const editing=/^#\/(invoice|quotation)\//.test(location.hash)||$('#modal').classList.contains('open')||/^#\/settings/.test(location.hash);
-      DB=fresh; localStorage.setItem(KEY,JSON.stringify(DB));
-      if(!editing && !document.body.classList.contains('locked')) render();
+    const changed=canon(toRecords(fresh))!==canon(toRecords(DB));
+    const editing=/^#\/(invoice|quotation)\//.test(location.hash)||$('#modal').classList.contains('open')||/^#\/settings/.test(location.hash);
+    if(changed && editing){
+      // Don't swap data under an open form; take the cloud copy once the form is closed.
+      pendingFresh=true;
+    } else {
+      const map={}; rows.forEach(r=>map[r.kind+':'+r.id]=canon(r.data));
+      localStorage.setItem(LKEY,JSON.stringify(map));
+      if(changed){ DB=fresh; localStorage.setItem(KEY,JSON.stringify(DB)); if(!document.body.classList.contains('locked')) render(); }
     }
     setSync('ok');
   }catch(err){
@@ -1170,6 +1174,8 @@ async function syncNow(){
   }
 }
 addEventListener('online',()=>syncNow());
+addEventListener('hashchange',()=>{ if(pendingFresh){ pendingFresh=false; setTimeout(syncNow,50); } });
+addEventListener('focus',()=>syncNow());
 addEventListener('offline',()=>setSync('off'));
 document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') syncNow(); });
 setInterval(()=>{ if(document.visibilityState==='visible' && !document.body.classList.contains('locked')) syncNow(); }, 45000);
