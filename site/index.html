@@ -919,8 +919,8 @@ function docBlocks(kind,d){
     <tr><td class="val" rowspan="${co.tagline?2:3}">${dt(inv?d.due:d.valid)}</td><td class="val" rowspan="${co.tagline?2:3}">${esc(d.paymentMode||s.paymentMode)}</td></tr>
     <tr></tr>
     <tr>${co.tagline?`<td colspan="2" class="c">${esc(co.tagline)}</td>`:''}</tr>
-    <tr><td>TO</td><td colspan="2" class="c b">BANK DETAILS</td></tr>
-    <tr><td>${esc(c.name)}${c.contact?`<br>${kv('Parent / Guardian',c.contact)}`:''}${c.address?`<br>${kv('Address',c.address)}`:''}<br>${kv('Mobile Number',c.mobile)}${c.email?`<br>${kv('Email ID',c.email)}`:''}</td>
+    <tr><td>TO : ${esc(c.name)}</td><td colspan="2" class="c b">BANK DETAILS</td></tr>
+    <tr><td>${[c.contact&&kv('Parent / Guardian',c.contact), c.address&&kv('Address',c.address), c.mobile&&kv('Mobile Number',c.mobile), c.email&&kv('Email ID',c.email)].filter(Boolean).join('<br>')}</td>
       <td colspan="2">${kv('Account Name',b.accName)}<br>${kv('Account No',b.accNo)}<br>${kv('Account Type',b.accType)}<br>${kv('Bank Name',b.bank)}<br>${kv('IFSC Code',b.ifsc)}<br>${kv('Branch',b.branch)}${b.mmid?`<br>${kv('MMID',b.mmid)}`:''}${b.vpa?`<br>${kv('Virtual Payment Address',b.vpa)}`:''}</td></tr>
   </tbody></table>`;
 
