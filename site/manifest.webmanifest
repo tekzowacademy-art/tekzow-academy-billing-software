@@ -1,7 +1,7 @@
 {
-  "name": "Tekzow Billing",
-  "short_name": "Tekzow Billing",
-  "description": "Invoices, quotations and clients for Tekzow",
+  "name": "Tekzow Academy Billing",
+  "short_name": "Academy Billing",
+  "description": "Invoices, quotations and clients for Tekzow Academy",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

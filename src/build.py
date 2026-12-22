@@ -16,9 +16,9 @@ for f in ["icon-192.png", "icon-512.png", "icon-maskable.png", "apple-touch-icon
     shutil.copy(src / f, out / f)
 
 manifest = {
-    "name": "Tekzow Billing",
-    "short_name": "Tekzow Billing",
-    "description": "Invoices, quotations and clients for Tekzow",
+    "name": "Tekzow Academy Billing",
+    "short_name": "Academy Billing",
+    "description": "Invoices, quotations and clients for Tekzow Academy",
     "start_url": "./",
     "scope": "./",
     "display": "standalone",
@@ -35,7 +35,7 @@ manifest = {
 
 # Service worker: network-first for the page (so updates show), cache fallback for offline use.
 version = time.strftime("%Y%m%d%H%M%S")
-sw = f"""const CACHE='tekzow-billing-{version}';
+sw = f"""const CACHE='tekzow-academy-billing-{version}';
 const ASSETS=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','icon-maskable.png','apple-touch-icon.png','favicon.png','letterhead.jpg'];
 self.addEventListener('install',e=>{{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)));self.skipWaiting();}});
 self.addEventListener('activate',e=>{{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==CACHE).map(x=>caches.delete(x)))));self.clients.claim();}});

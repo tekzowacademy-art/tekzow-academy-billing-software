@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Tekzow Billing</title>
+<title>Tekzow Academy Billing</title>
 <link rel="icon" href="{{FAVICON}}">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#0A165E">
@@ -11,7 +11,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tekzow Billing">
+<meta name="apple-mobile-web-app-title" content="Tekzow Academy Billing">
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -33,7 +33,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .app{display:flex;min-height:100vh}
 .side{width:240px;flex:none;background:linear-gradient(180deg,var(--navy) 0%,var(--navy-2) 100%);color:#c9cdea;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
 .side .brand{padding:22px 22px 18px;border-bottom:1px solid rgba(255,255,255,.08)}
-.side .brand img{height:40px;display:block}
+.side .brand img{width:100%;height:auto;display:block}
 .side .brand small{display:block;margin-top:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#7E86B1}
 .side nav{padding:14px 12px;display:flex;flex-direction:column;gap:4px}
 .side nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:#c9cdea;font-weight:600}
@@ -212,7 +212,7 @@ textarea{resize:vertical;min-height:90px;line-height:1.55}
 /* Login */
 .login{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;background:radial-gradient(circle at 85% 10%,rgba(255,186,37,.18),transparent 35%),radial-gradient(circle at 10% 90%,rgba(1,67,235,.45),transparent 45%),linear-gradient(160deg,var(--navy) 0%,var(--navy-2) 100%)}
 .login .box{width:min(400px,100%);background:#fff;border-radius:22px;padding:34px 30px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
-.login .box img{height:42px;display:block;margin:0 auto 6px}
+.login .box img{width:min(300px,100%);height:auto;display:block;margin:0 auto 10px}
 .login .box p.t{text-align:center;color:#7E86B1;margin:0 0 26px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
 .login .box form{display:flex;flex-direction:column;gap:16px}
 .login .box .btn{justify-content:center;padding:12px}
@@ -276,7 +276,7 @@ body.locked .app,body.locked .mnav{display:none}
   .g2,.g3,.g4{grid-template-columns:1fr}.span2{grid-column:auto}
   .g4{grid-template-columns:1fr 1fr;gap:12px}
   .mtop{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:var(--navy);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;margin:-16px -14px 16px}
-  .mtop img{height:30px}
+  .mtop img{height:22px;width:auto;max-width:60vw}
   .mtop .r{display:flex;gap:6px;align-items:center}
   .mtop .sync{margin:0;font-size:10.5px;padding:3px 8px}
   .mtop button{background:rgba(255,255,255,.1);border:0;color:#fff;border-radius:9px;padding:7px 10px;font-weight:600;font-size:12px;cursor:pointer}
@@ -370,7 +370,7 @@ body.locked .app,body.locked .mnav{display:none}
 <body>
 <div class="app">
   <aside class="side">
-    <div class="brand"><img src="{{LOGO_LIGHT}}" alt="Tekzow"><small>Billing Suite</small></div>
+    <div class="brand"><img src="{{LOGO_LIGHT}}" alt="Tekzow Academy"><small>Billing Suite</small></div>
     <nav id="nav">
       <a href="#/dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Dashboard</a>
       <a href="#/invoices" data-r="invoices"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h7M9 17h7"/></svg>Invoices</a>
@@ -385,7 +385,7 @@ body.locked .app,body.locked .mnav{display:none}
     <div class="foot"><span class="sync" data-s="idle"></span><b>Technology. Digital. Growth.</b><br>Data syncs across your devices.</div>
   </aside>
   <main class="main">
-    <div class="mtop"><img src="{{LOGO_LIGHT}}" alt="Tekzow"><div class="r"><span class="sync" data-s="idle"></span><button class="inst hide" onclick="installApp()">Install</button><button onclick="logout()">Log out</button></div></div>
+    <div class="mtop"><img src="{{LOGO_LIGHT}}" alt="Tekzow Academy"><div class="r"><span class="sync" data-s="idle"></span><button class="inst hide" onclick="installApp()">Install</button><button onclick="logout()">Log out</button></div></div>
     <div id="view"></div>
   </main>
 </div>
@@ -394,13 +394,13 @@ body.locked .app,body.locked .mnav{display:none}
 <div class="sheet" id="sheet" onclick="if(event.target===this)closeSheet()"><div class="in">
   <div class="grab"></div><h3>Create new</h3>
   <a href="#/invoice/new"><span class="i" style="background:var(--primary)">₹</span><div><b>Invoice</b><small>Tax invoice with GST</small></div></a>
-  <a href="#/quotation/new"><span class="i" style="background:var(--yellow);color:var(--navy)">Q</span><div><b>Quotation</b><small>Website development & more</small></div></a>
+  <a href="#/quotation/new"><span class="i" style="background:var(--yellow);color:var(--navy)">Q</span><div><b>Quotation</b><small>Course fees & more</small></div></a>
   <a href="javascript:void(0)" onclick="closeSheet();clientModal()"><span class="i" style="background:var(--navy)">+</span><div><b>Client</b><small>Add to client database</small></div></a>
 </div></div>
 
 <div class="login" id="login" style="display:none">
   <div class="box">
-    <img src="{{LOGO}}" alt="Tekzow">
+    <img src="{{LOGO}}" alt="Tekzow Academy">
     <p class="t">Billing Suite</p>
     <form id="loginForm" autocomplete="on">
       <label class="f">Username<input name="u" autocomplete="username" autocapitalize="characters" required></label>
@@ -417,43 +417,51 @@ body.locked .app,body.locked .mnav{display:none}
 
 <script>
 const LOGO = "{{LOGO}}";
-const KEY = 'tekzow-billing-v1';
-const SERVICES = ['Website Development','E-commerce Website','Custom Application / ERP','Digital Marketing & SEO','AI Technology Solutions','Other'];
-const WEB_PACKAGE = [
-  {desc:'Requirement Analysis & Planning',hsn:'998316',amount:5000},
-  {desc:'UI/UX Design (Responsive)',hsn:'998314',amount:8000},
-  {desc:'Frontend Development',hsn:'998314',amount:10000},
-  {desc:'CMS Setup & Configuration',hsn:'998314',amount:5000},
-  {desc:'Content Upload & Basic SEO',hsn:'998314',amount:3000},
-  {desc:'Testing & Deployment',hsn:'998314',amount:2000},
+const KEY = 'tekzow-academy-billing-v1';
+const GLOBAL_GROUP = 'Globalized Certification Courses';
+const COURSE_GROUPS = [
+  {group:GLOBAL_GROUP, items:['Certified Ethical Hacker (CEH)','Master Certified Ethical Hacker (M|CEH)','Certified Cloud Security Engineer (C|CSE)','BlockChain Developer Certification (B|DC)','Computer Hacking Forensic Investigator (C|HFI)','Certified Penetration Testing Professional (C|PENT)','Certified SOC Analyst (C|SA)','Certified Cybersecurity Technician (C|CT)','Certified DevSecOps Engineer (E|CDE)','Certified Full Stack Developer (CFSD)','Certified Machine Learning Master (CMLM)']},
+  {group:'Information Technology', items:['Ethical Hacking','Cybersecurity','Bug Bounty','Cloud Computing','Networking and Hardware','CCNA','CompTIA Network+']},
+  {group:'Software Development', items:['App Development','Full Stack Development','Python','Java','C, C++, C#']},
+  {group:'Emerging Technologies', items:['Internet of Things (IoT)','Artificial Intelligence (AI)','Machine Learning (ML)','Blockchain Technology','Web 3.0','Drone Technology','Robotics']},
+  {group:'Data Science and Analytics', items:['Data Science','Big Data']},
+  {group:'Design and Graphics', items:['Graphic Designing','UI/UX Design']},
+  {group:'Other', items:['Other']},
 ];
-const DEFAULT_TERMS = `Website Type: Business / Informational website designed to build credibility and drive inquiries.
-Pages: Well-structured, user-friendly, and conversion-focused pages.
-Payment Terms:
-- 50% advance payment to initiate the project.
-- 40% payment upon completion of the initial website development phase.
-- 10% payment upon final approval and before final handover.`;
+const SERVICES = COURSE_GROUPS.flatMap(g=>g.items);
+const GLOBAL_COURSES = COURSE_GROUPS[0].items;
+const DEFAULT_SERVICE = GLOBAL_COURSES[0];
+const isGlobal = s => GLOBAL_COURSES.includes(s);
+const groupOf = s => (COURSE_GROUPS.find(g=>g.items.includes(s))||{}).group || '';
+const serviceOptions = cur => (cur && !SERVICES.includes(cur) ? `<option selected>${esc(cur)}</option>` : '') +
+  COURSE_GROUPS.map(g=>`<optgroup label="${g.group}">${g.items.map(x=>`<option ${cur===x?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`).join('');
+// Fee lines added by the "Add course fee" button for the selected course
+const coursePackage = s => [
+  {desc:`${s} – Course Fee${isGlobal(s)?' (6 months)':''}`, hsn:'999293', amount:''},
+  ...(isGlobal(s)?[{desc:'Global Certification Exam & Registration Fee', hsn:'999293', amount:''}]:[]),
+];
+const DEFAULT_TERMS = `Course Duration: Globalized Certification courses – 6 months. Other courses – as per the selected program.
+Includes: Instructor-led training, hands-on labs, study material and course completion certificate.
+Fee Payment Terms:
+- 50% of the course fee at the time of enrollment.
+- 50% balance before the mid-point of the course.
+Fees once paid are non-refundable and non-transferable.
+Certificate is issued on successful completion of the course and full payment of fees.`;
 const DEFAULT_MILESTONES = [
-  {label:'Advance to initiate the project',pct:50},
-  {label:'On completion of initial website development',pct:40},
-  {label:'On final approval, before handover',pct:10},
+  {label:'On enrollment',pct:50},
+  {label:'Before course mid-point',pct:50},
 ];
 
 /* ---------- Store ---------- */
 const uid = () => Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
 function seed(){
-  const c1 = {id:uid(),name:'THIRUMALA OFFSET PRINTERS',contact:'',address:'NO.103, NA, BANGALORE BYE PASS ROAD, HOSUR, Tamil Nadu, 635-126',gst:'33AFTPV8170N1ZE',email:'sales@thirumalaprinters.in',mobile:'9994249409',website:'www.thirumalaprinters.in',created:'2026-07-01'};
-  const items = WEB_PACKAGE.map(x=>({...x}));
-  const q = {id:uid(),no:'TZQ202601',date:'2026-07-01',valid:'2026-07-15',clientId:c1.id,service:'Website Development',items:items.map(x=>({...x})),taxMode:'CGST_SGST',terms:DEFAULT_TERMS,showSchedule:true,milestones:DEFAULT_MILESTONES.map(x=>({...x})),status:'Converted',notes:''};
-  const inv = {id:uid(),no:'TZ202602',date:'2026-07-08',due:'',clientId:c1.id,service:'Website Development',items,taxMode:'CGST_SGST',paymentMode:'NEFT/ IMPS',terms:DEFAULT_TERMS,showSchedule:true,milestones:DEFAULT_MILESTONES.map(x=>({...x})),payments:[],quoteId:q.id,notes:''};
-  q.invoiceId = inv.id;
   return {
     settings:{
-      company:{name:'Tekzow',address:'508, 49th Cross, Banashankari 6th Stage 9th Block, Jettigana Halli, Kodipalya, Bengaluru, Karnataka - 560060',gst:'29AAVFT5838L1Z1',email:'Contactus@tekzow.com',mobile:'6362850853',website:'www.Tekzow.com',tagline:'Your Vision Our Technology'},
+      company:{name:'Tekzow Academy',address:'508, 49th Cross, Banashankari 6th Stage 9th Block, Jettigana Halli, Kodipalya, Bengaluru, Karnataka - 560060',gst:'29AAVFT5838L1Z1',email:'info@tekzowacademy.com',mobile:'6362850853',website:'www.Tekzowacademy.com',tagline:''},
       bank:{accName:'TEKZOW',accNo:'50200090658608',accType:'Current A/C',bank:'HDFC Bank',ifsc:'HDFC0009442',branch:'IDEAL HOMES TOWNSHIP RR NAGAR',mmid:'9240003',vpa:'8667580231.1@hdfc'},
-      terms:DEFAULT_TERMS, milestones:DEFAULT_MILESTONES, invPrefix:'TZ', quoPrefix:'TZQ', gstRate:18, paymentMode:'NEFT/ IMPS', hsn:'998314', dueDays:7, validDays:15
+      terms:DEFAULT_TERMS, milestones:DEFAULT_MILESTONES, invPrefix:'TZA', quoPrefix:'TZAQ', gstRate:18, paymentMode:'NEFT/ IMPS', hsn:'999293', dueDays:7, validDays:15
     },
-    clients:[c1], invoices:[inv], quotations:[q]
+    clients:[], invoices:[], quotations:[]
   };
 }
 let DB;
@@ -563,8 +571,8 @@ function Dashboard(){
   const won = quos.filter(q=>q.status==='Accepted'||q.status==='Converted').length;
   const conv = quos.length? Math.round(won/quos.length*100):0;
 
-  // Website development focus
-  const wInv = invs.filter(i=>i.service==='Website Development'), wQ = quos.filter(q=>q.service==='Website Development');
+  // Globalized certification courses focus
+  const wInv = invs.filter(i=>isGlobal(i.service)), wQ = quos.filter(q=>isGlobal(q.service));
   const wInvVal = wInv.reduce((s,i)=>s+calc(i).total,0), wQVal = wQ.reduce((s,q)=>s+calc(q).total,0);
   const wPaid = wInv.reduce((s,i)=>s+Math.min(paidOf(i),calc(i).total),0);
   const wSub = wInv.reduce((s,i)=>s+calc(i).sub,0);
@@ -593,7 +601,7 @@ function Dashboard(){
     <div class="actions"><a class="btn" href="#/quotation/new">${IC.plus}New Quotation</a><a class="btn primary" href="#/invoice/new">${IC.plus}New Invoice</a></div></div>
 
   <div class="card hero">
-    <h3>Website Development <small>${wQ.length} quotation${wQ.length!==1?'s':''} · ${wInv.length} invoice${wInv.length!==1?'s':''}</small></h3>
+    <h3>Globalized Certification Courses <small>${wQ.length} quotation${wQ.length!==1?'s':''} · ${wInv.length} invoice${wInv.length!==1?'s':''}</small></h3>
     <div class="row">
       <div class="m"><div class="lbl">Quotation Value</div><div class="val">${inr(wQVal)}</div><div class="sub">Incl. GST · ${wQ.length} quoted</div></div>
       <div class="m"><div class="lbl">Invoice Value</div><div class="val">${inr(wInvVal)}</div><div class="sub">Taxable ${inr(wSub)} + GST ${inr(wInvVal-wSub)}</div></div>
@@ -644,14 +652,14 @@ function quoCards(list){
 }
 function invTable(list,compact){
   if(!list.length) return '<div class="empty">No invoices yet. <a href="#/invoice/new">Create one</a></div>';
-  return invCards(list) + `<div class="desk ${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Invoice</th><th>Client</th>${compact?'':'<th>Service</th><th>Date</th><th>Due</th>'}<th class="r">Amount</th>${compact?'':'<th class="r">Balance</th>'}<th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
+  return invCards(list) + `<div class="desk ${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Invoice</th><th>Client</th>${compact?'':'<th>Course</th><th>Date</th><th>Due</th>'}<th class="r">Amount</th>${compact?'':'<th class="r">Balance</th>'}<th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
   ${list.map(i=>{const t=calc(i).total, s=invStatus(i); return `<tr style="cursor:pointer" onclick="go('#/view/inv/${i.id}')"><td class="no">${esc(i.no)}</td><td>${esc(client(i.clientId).name)}${compact?`<div class="muted">${fmtD(i.date)}</div>`:''}</td>
   ${compact?'':`<td class="muted">${esc(i.service)}</td><td>${fmtD(i.date)}</td><td>${fmtD(i.due)}</td>`}<td class="r">${inr(t)}</td>${compact?'':`<td class="r">${inr(t-paidOf(i))}</td>`}<td><span class="pill ${s.toLowerCase()}">${s}</span></td>
   ${compact?'':`<td class="r" onclick="event.stopPropagation()"><a class="btn sm" href="#/invoice/${i.id}">Edit</a></td>`}</tr>`}).join('')}</tbody></table></div>`;
 }
 function quoTable(list,compact){
   if(!list.length) return '<div class="empty">No quotations yet. <a href="#/quotation/new">Create one</a></div>';
-  return quoCards(list) + `<div class="desk ${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Quotation</th><th>Client</th>${compact?'':'<th>Service</th><th>Date</th><th>Valid till</th>'}<th class="r">Amount</th><th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
+  return quoCards(list) + `<div class="desk ${compact?'':'tbl-wrap'}"><table class="tbl"><thead><tr><th>Quotation</th><th>Client</th>${compact?'':'<th>Course</th><th>Date</th><th>Valid till</th>'}<th class="r">Amount</th><th>Status</th>${compact?'':'<th></th>'}</tr></thead><tbody>
   ${list.map(q=>`<tr style="cursor:pointer" onclick="go('#/view/quo/${q.id}')"><td class="no">${esc(q.no)}</td><td>${esc(client(q.clientId).name)}${compact?`<div class="muted">${fmtD(q.date)}</div>`:''}</td>
   ${compact?'':`<td class="muted">${esc(q.service)}</td><td>${fmtD(q.date)}</td><td>${fmtD(q.valid)}</td>`}<td class="r">${inr(calc(q).total)}</td><td><span class="pill ${q.status.toLowerCase()}">${q.status}</span></td>
   ${compact?'':`<td class="r" onclick="event.stopPropagation()"><a class="btn sm" href="#/quotation/${q.id}">Edit</a></td>`}</tr>`).join('')}</tbody></table></div>`;
@@ -681,9 +689,9 @@ function drawQuo(){
 }
 function exportCSV(kind){
   const rows = kind==='inv'
-   ? [['Invoice No','Date','Due','Client','Client GST','Service','Taxable','CGST','SGST','IGST','Total','Received','Balance','Status']].concat(DB.invoices.map(i=>{const c=calc(i),p=paidOf(i);return [i.no,i.date,i.due,client(i.clientId).name,client(i.clientId).gst,i.service,c.sub,c.cgst,c.sgst,c.igst,c.total,p,c.total-p,invStatus(i)]}))
-   : [['Quotation No','Date','Valid Till','Client','Service','Taxable','GST','Total','Status']].concat(DB.quotations.map(q=>{const c=calc(q);return [q.no,q.date,q.valid,client(q.clientId).name,q.service,c.sub,c.cgst+c.sgst+c.igst,c.total,q.status]}));
-  download(rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'), (kind==='inv'?'tekzow-invoices':'tekzow-quotations')+'.csv','text/csv');
+   ? [['Invoice No','Date','Due','Client','Client GST','Course','Taxable','CGST','SGST','IGST','Total','Received','Balance','Status']].concat(DB.invoices.map(i=>{const c=calc(i),p=paidOf(i);return [i.no,i.date,i.due,client(i.clientId).name,client(i.clientId).gst,i.service,c.sub,c.cgst,c.sgst,c.igst,c.total,p,c.total-p,invStatus(i)]}))
+   : [['Quotation No','Date','Valid Till','Client','Course','Taxable','GST','Total','Status']].concat(DB.quotations.map(q=>{const c=calc(q);return [q.no,q.date,q.valid,client(q.clientId).name,q.service,c.sub,c.cgst+c.sgst+c.igst,c.total,q.status]}));
+  download(rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n'), (kind==='inv'?'tekzow-academy-invoices':'tekzow-academy-quotations')+'.csv','text/csv');
 }
 function download(text,name,type){ const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); }
 
@@ -747,7 +755,7 @@ function openEditor(id,clientId){
   const s=DB.settings, list = KIND==='inv'?DB.invoices:DB.quotations;
   if(id && id!=='new'){ const ex=list.find(x=>x.id===id); if(!ex) return go(KIND==='inv'?'#/invoices':'#/quotations'); D=JSON.parse(JSON.stringify(ex)); }
   else {
-    D={id:null,no:nextNo(KIND),date:today(),clientId:clientId||'',service:'Website Development',items:[{desc:'',hsn:s.hsn,amount:''}],taxMode:'CGST_SGST',terms:s.terms,showSchedule:true,milestones:JSON.parse(JSON.stringify(s.milestones)),notes:''};
+    D={id:null,no:nextNo(KIND),date:today(),clientId:clientId||'',service:DEFAULT_SERVICE,items:[{desc:'',hsn:s.hsn,amount:''}],taxMode:'CGST_SGST',terms:s.terms,showSchedule:true,milestones:JSON.parse(JSON.stringify(s.milestones)),notes:''};
     if(KIND==='inv'){ D.due=addDays(D.date,s.dueDays); D.paymentMode=s.paymentMode; D.payments=[]; } else { D.valid=addDays(D.date,s.validDays); D.status='Draft'; }
   }
   drawEditor();
@@ -769,7 +777,7 @@ function drawEditor(){
       <label class="f span2">Client
         <div style="display:flex;gap:8px"><select id="cl" onchange="D.clientId=this.value"><option value="">— Select client —</option>${DB.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${D.clientId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
         <button class="btn" type="button" onclick="clientModal(null,id=>{D.clientId=id;drawEditor()})">${IC.plus}New</button></div></label>
-      <label class="f full-m">Service<select onchange="D.service=this.value">${SERVICES.map(x=>`<option ${D.service===x?'selected':''}>${x}</option>`).join('')}</select></label>
+      <label class="f full-m">Course<select onchange="D.service=this.value;drawEditor()">${serviceOptions(D.service)}</select></label>
       <label class="f full-m">GST<select onchange="D.taxMode=this.value;drawTotals()">
         <option value="CGST_SGST" ${D.taxMode==='CGST_SGST'?'selected':''}>CGST + SGST (${DB.settings.gstRate/2}% + ${DB.settings.gstRate/2}%)</option>
         <option value="IGST" ${D.taxMode==='IGST'?'selected':''}>IGST (${DB.settings.gstRate}%)</option>
@@ -780,7 +788,7 @@ function drawEditor(){
   <div class="card mt"><h3>Line items <small>HSN/SAC as per template</small></h3>
     <table class="tbl items"><thead><tr><th>S.No</th><th>Description</th><th>HSN</th><th class="r">Amount (₹)</th><th></th></tr></thead><tbody id="items"></tbody></table>
     <div class="preset"><button class="btn sm" onclick="D.items.push({desc:'',hsn:DB.settings.hsn,amount:''});drawItems()">${IC.plus}Add line</button>
-      <button class="btn sm yellow" onclick="addPackage()">${IC.plus}Website Development package</button></div>
+      <button class="btn sm yellow" onclick="addPackage()">${IC.plus}Add course fee lines</button></div>
     <div class="totals" id="totals"></div>
   </div>
 
@@ -791,7 +799,7 @@ function drawEditor(){
       <textarea style="min-height:190px" oninput="D.terms=this.value">${esc(D.terms)}</textarea></div>
     <div class="card"><h3>Payment schedule <small>For payment tracking (not printed)</small></h3>
       <table class="sched"><tbody id="sched"></tbody></table>
-      <label class="f mt">Notes (optional, printed under items)<input value="${esc(D.notes)}" oninput="D.notes=this.value" placeholder="e.g. Project: Corporate website, 8 pages"></label>
+      <label class="f mt">Notes (optional, printed under items)<input value="${esc(D.notes)}" oninput="D.notes=this.value" placeholder="e.g. Batch: Jan 2027 · Weekend · Student: Name"></label>
     </div>
   </div>
   ${D.id?`<div class="mob mt"><button class="btn danger" style="width:100%;justify-content:center" onclick="delDoc()">${IC.trash} Delete ${label.toLowerCase()}</button></div>`:''}`;
@@ -806,8 +814,8 @@ function drawItems(){
   drawTotals();
 }
 function addPackage(){
-  D.items = D.items.filter(i=>i.desc||i.amount).concat(WEB_PACKAGE.map(x=>({...x})));
-  D.service='Website Development'; drawEditor();
+  D.items = D.items.filter(i=>i.desc||i.amount).concat(coursePackage(D.service));
+  drawEditor();
 }
 function drawTotals(){
   const c=calc(D);
@@ -989,9 +997,9 @@ function Settings(){
       <label class="f">Confirm new password<input id="np2" type="password" autocomplete="new-password"></label></div>
       <div class="actions mt"><button class="btn" onclick="changeLogin()">Update login</button></div></div>
     <div class="card span2"><h3>Backup & restore <small>Data is saved in the cloud database and shared by all your devices. You can also export a backup file.</small></h3>
-      <div class="actions"><button class="btn" onclick="download(JSON.stringify(DB,null,2),'tekzow-billing-backup-'+today()+'.json','application/json')">Export backup (JSON)</button>
+      <div class="actions"><button class="btn" onclick="download(JSON.stringify(DB,null,2),'tekzow-academy-billing-backup-'+today()+'.json','application/json')">Export backup (JSON)</button>
       <label class="btn">Import backup<input type="file" accept=".json" hidden onchange="importBackup(this.files[0])"></label>
-      <button class="btn danger" onclick="if(confirm('Erase ALL data on ALL devices (cloud database) and restore the sample template data? This cannot be undone.')){DB=seed();save();render();toast('Reset done')}">Reset to sample data</button></div></div>
+      <button class="btn danger" onclick="if(confirm('Erase ALL data on ALL devices (cloud database) and start with empty data? This cannot be undone.')){DB=seed();save();render();toast('Reset done')}">Reset to sample data</button></div></div>
   </div>`;
 }
 function saveSettings(){
@@ -1003,7 +1011,7 @@ function saveSettings(){
 }
 function importBackup(f){
   if(!f) return; const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.settings||!d.invoices) throw 0; if(!confirm('Replace all current data with this backup?')) return; DB=d; save(); render(); toast('Backup restored'); }catch(e){ alert('Not a valid Tekzow billing backup file.'); } };
+  r.onload=()=>{ try{ const d=JSON.parse(r.result); if(!d.settings||!d.invoices) throw 0; if(!confirm('Replace all current data with this backup?')) return; DB=d; save(); render(); toast('Backup restored'); }catch(e){ alert('Not a valid Tekzow Academy billing backup file.'); } };
   r.readAsText(f);
 }
 
@@ -1022,8 +1030,8 @@ window.addEventListener('afterprint',fitDoc);
 
 /* ---------- Login (checked on the server) ---------- */
 const AUTH_DEFAULT = {user:'TEKZOW', hash:'a624319ec66719dd1c72fcebb0952f4c3cfa1f5a095b9bac0b19f4d319dc8284'};
-const SKEY='tekzow-session', OKEY='tekzow-offline-auth';
-const authCfg = () => ({user: localStorage.getItem('tekzow-user') || 'TEKZOW'});
+const SKEY='tzacademy-session', OKEY='tzacademy-offline-auth';
+const authCfg = () => ({user: localStorage.getItem('tzacademy-user') || 'TEKZOW'});
 async function sha256(t){
   if(!(window.crypto&&crypto.subtle)) throw new Error('Open the app over https (or localhost) to sign in.');
   const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));
@@ -1048,7 +1056,7 @@ $('#loginForm').addEventListener('submit', async e=>{
   const btn=e.target.querySelector('[type=submit]'); btn.disabled=true; btn.textContent='Signing in…';
   try{
     const j=await api('login',{method:'POST',body:JSON.stringify({u,p,keep})});
-    setSession(j.token,keep); localStorage.setItem('tekzow-user',j.user);
+    setSession(j.token,keep); localStorage.setItem('tzacademy-user',j.user);
     localStorage.setItem(OKEY, JSON.stringify({user:j.user, hash:await sha256(p)}));
     e.target.reset(); unlock();
   }catch(err){
@@ -1069,14 +1077,14 @@ async function changeLogin(){
   if(p1!==p2) return alert('New passwords do not match.');
   try{
     const j=await api('password',{method:'POST',body:JSON.stringify({current:cur,user:u,password:p1})});
-    setSession(j.token,true); localStorage.setItem('tekzow-user',j.user);
+    setSession(j.token,true); localStorage.setItem('tzacademy-user',j.user);
     localStorage.setItem(OKEY, JSON.stringify({user:j.user, hash:await sha256(p1)}));
     toast('Login updated on all devices'); Settings();
   }catch(err){ alert(err.message); }
 }
 
 /* ---------- Cloud sync (Supabase via /api) ---------- */
-const LKEY='tekzow-synced';
+const LKEY='tzacademy-synced';
 let syncTimer=null, syncing=false, syncAgain=false;
 function toRecords(db){
   const m={};
@@ -1161,13 +1169,13 @@ const standalone = () => matchMedia('(display-mode: standalone)').matches || nav
 const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
 function showInstall(on){ document.querySelectorAll('.inst').forEach(b=>b.classList.toggle('hide',!on)); }
 window.addEventListener('beforeinstallprompt',e=>{ e.preventDefault(); deferredPrompt=e; showInstall(true); });
-window.addEventListener('appinstalled',()=>{ deferredPrompt=null; showInstall(false); toast('Tekzow Billing installed'); });
+window.addEventListener('appinstalled',()=>{ deferredPrompt=null; showInstall(false); toast('Tekzow Academy Billing installed'); });
 if(!standalone() && isIOS) showInstall(true);
 async function installApp(){
   if(deferredPrompt){ deferredPrompt.prompt(); await deferredPrompt.userChoice; deferredPrompt=null; showInstall(false); return; }
-  $('#modalBody').innerHTML = `<h2>Install Tekzow Billing</h2>
+  $('#modalBody').innerHTML = `<h2>Install Tekzow Academy Billing</h2>
    ${isIOS?`<p><b>iPhone / iPad (Safari):</b></p><ol><li>Tap the <b>Share</b> button (square with arrow).</li><li>Scroll and tap <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>.</li></ol>`
-   :`<p><b>Android (Chrome):</b> tap the <b>⋮</b> menu → <b>Install app</b> / <b>Add to Home screen</b>.</p><p><b>Laptop (Chrome / Edge):</b> click the install icon at the right end of the address bar, or menu → <b>Install Tekzow Billing</b>.</p>`}
+   :`<p><b>Android (Chrome):</b> tap the <b>⋮</b> menu → <b>Install app</b> / <b>Add to Home screen</b>.</p><p><b>Laptop (Chrome / Edge):</b> click the install icon at the right end of the address bar, or menu → <b>Install Tekzow Academy Billing</b>.</p>`}
    <div class="foot"><button class="btn primary" onclick="closeModal()">Got it</button></div>`;
   $('#modal').classList.add('open');
 }

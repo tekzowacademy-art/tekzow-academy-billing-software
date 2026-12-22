@@ -26,4 +26,4 @@ http.createServer(async (req, res) => {
   if (!f.startsWith(path.join(root, 'site')) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) f = path.join(root, 'site', 'index.html');
   res.writeHead(200, { 'Content-Type': types[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
   fs.createReadStream(f).pipe(res);
-}).listen(port, '127.0.0.1', () => console.log(`Tekzow Billing on http://localhost:${port}`));
+}).listen(port, '127.0.0.1', () => console.log(`Tekzow Academy Billing on http://localhost:${port}`));

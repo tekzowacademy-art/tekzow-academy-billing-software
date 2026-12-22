@@ -1,4 +1,4 @@
-// Shared helpers for the Tekzow Billing API (Vercel serverless functions).
+// Shared helpers for the Tekzow Academy Billing API (Vercel serverless functions).
 // Files starting with "_" are not exposed as routes.
 const crypto = require('crypto');
 
