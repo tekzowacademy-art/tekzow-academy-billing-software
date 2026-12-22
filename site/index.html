@@ -912,16 +912,15 @@ function docBlocks(kind,d){
 
   const header = `<table class="t"><colgroup><col style="width:49%"><col style="width:17.5%"><col style="width:33.5%"></colgroup><tbody>
     <tr class="ttl"><td colspan="3">${inv?'Tax Invoice':'Quotation'}</td></tr>
-    <tr><td>From : ${esc(co.name)}</td><td colspan="2" class="c b">${label}</td></tr>
-    <tr><td rowspan="6">${[kv('Address',co.address), co.gst&&kv('GST No',co.gst), co.email&&kv('Email ID',co.email), co.mobile&&kv('Mobile Number',co.mobile), co.website&&kv('Website',co.website)].filter(Boolean).join('<br>')}</td><td class="c">Date</td><td class="c">${label} No</td></tr>
+    <tr><td rowspan="7">${[`From : ${esc(co.name)}`, kv('Address',co.address), co.gst&&kv('GST No',co.gst), co.email&&kv('Email ID',co.email), co.mobile&&kv('Mobile Number',co.mobile), co.website&&kv('Website',co.website)].filter(Boolean).join('<br>')}</td><td colspan="2" class="c b">${label}</td></tr>
+    <tr><td class="c">Date</td><td class="c">${label} No</td></tr>
     <tr><td class="val" rowspan="1">${dt(d.date)}</td><td class="val">${esc(d.no)}</td></tr>
     <tr><td class="c">Due Date</td><td class="c">Payment Mode</td></tr>
     <tr><td class="val" rowspan="${co.tagline?2:3}">${dt(inv?d.due:d.valid)}</td><td class="val" rowspan="${co.tagline?2:3}">${esc(d.paymentMode||s.paymentMode)}</td></tr>
     <tr></tr>
     <tr>${co.tagline?`<td colspan="2" class="c">${esc(co.tagline)}</td>`:''}</tr>
-    <tr><td>TO : ${esc(c.name)}</td><td colspan="2" class="c b">BANK DETAILS</td></tr>
-    <tr><td>${[c.contact&&kv('Parent / Guardian',c.contact), c.address&&kv('Address',c.address), c.mobile&&kv('Mobile Number',c.mobile), c.email&&kv('Email ID',c.email)].filter(Boolean).join('<br>')}</td>
-      <td colspan="2">${kv('Account Name',b.accName)}<br>${kv('Account No',b.accNo)}<br>${kv('Account Type',b.accType)}<br>${kv('Bank Name',b.bank)}<br>${kv('IFSC Code',b.ifsc)}<br>${kv('Branch',b.branch)}${b.mmid?`<br>${kv('MMID',b.mmid)}`:''}${b.vpa?`<br>${kv('Virtual Payment Address',b.vpa)}`:''}</td></tr>
+    <tr><td rowspan="2">${[`TO : ${esc(c.name)}`, c.contact&&kv('Parent / Guardian',c.contact), c.address&&kv('Address',c.address), c.mobile&&kv('Mobile Number',c.mobile), c.email&&kv('Email ID',c.email)].filter(Boolean).join('<br>')}</td><td colspan="2" class="c b">BANK DETAILS</td></tr>
+    <tr><td colspan="2">${kv('Account Name',b.accName)}<br>${kv('Account No',b.accNo)}<br>${kv('Account Type',b.accType)}<br>${kv('Bank Name',b.bank)}<br>${kv('IFSC Code',b.ifsc)}<br>${kv('Branch',b.branch)}${b.mmid?`<br>${kv('MMID',b.mmid)}`:''}${b.vpa?`<br>${kv('Virtual Payment Address',b.vpa)}`:''}</td></tr>
   </tbody></table>`;
 
   const itemsHead = row(`<tr class="ih"><td>S.NO</td><td class="c">DESCRIPTION</td><td class="c">HSN</td><td class="c">AMOUNT</td></tr>`);
