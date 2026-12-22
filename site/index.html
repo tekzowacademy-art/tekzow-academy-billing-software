@@ -428,7 +428,6 @@ const COURSE_GROUPS = [
   {group:'Emerging Technologies', items:['Internet of Things (IoT)','Artificial Intelligence (AI)','Machine Learning (ML)','Blockchain Technology','Web 3.0','Drone Technology','Robotics']},
   {group:'Data Science and Analytics', items:['Data Science','Big Data']},
   {group:'Design and Graphics', items:['Graphic Designing','UI/UX Design']},
-  {group:'Other', items:['Other']},
 ];
 const SERVICES = COURSE_GROUPS.flatMap(g=>g.items);
 const GLOBAL_COURSES = COURSE_GROUPS.find(g=>g.group===GLOBAL_GROUP).items;
@@ -437,8 +436,14 @@ const DEFAULT_SERVICE = PRO_COURSES[0];
 const isGlobal = s => GLOBAL_COURSES.includes(s);
 const sixMonths = s => isGlobal(s) || PRO_COURSES.includes(s);
 const groupOf = s => (COURSE_GROUPS.find(g=>g.items.includes(s))||{}).group || '';
-const serviceOptions = cur => (cur && !SERVICES.includes(cur) ? `<option selected>${esc(cur)}</option>` : '') +
-  COURSE_GROUPS.map(g=>`<optgroup label="${g.group}">${g.items.map(x=>`<option ${cur===x?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`).join('');
+const isCustomCourse = s => !SERVICES.includes(s);
+const serviceOptions = cur =>
+  COURSE_GROUPS.map(g=>`<optgroup label="${g.group}">${g.items.map(x=>`<option ${cur===x?'selected':''}>${esc(x)}</option>`).join('')}</optgroup>`).join('') +
+  `<optgroup label="Custom"><option value="__custom" ${isCustomCourse(cur)?'selected':''}>✎ Custom course – type your own</option></optgroup>`;
+function pickCourse(v){
+  if(v==='__custom'){ D.service=''; drawEditor(); setTimeout(()=>{ const i=$('#customCourse'); if(i) i.focus(); },0); }
+  else { D.service=v; drawEditor(); }
+}
 // Fee lines added by the "Add course fee" button for the selected course
 const coursePackage = s => [
   {desc:`${s} – Course Fee${sixMonths(s)?' (6 months)':''}`, hsn:'999293', amount:''},
@@ -597,7 +602,7 @@ function Dashboard(){
   const mx=Math.max(1,...months.map(m=>Math.max(m.inv,m.quo)));
 
   // by service
-  const bySvc = SERVICES.map(s=>({s, v:invs.filter(i=>i.service===s).reduce((a,i)=>a+calc(i).total,0), q:quos.filter(i=>i.service===s).reduce((a,i)=>a+calc(i).total,0)})).filter(x=>x.v||x.q);
+  const bySvc = [...new Set([...SERVICES, ...invs.map(i=>i.service), ...quos.map(q=>q.service)])].filter(Boolean).map(s=>({s, v:invs.filter(i=>i.service===s).reduce((a,i)=>a+calc(i).total,0), q:quos.filter(i=>i.service===s).reduce((a,i)=>a+calc(i).total,0)})).filter(x=>x.v||x.q);
   const svcMax = Math.max(1,...bySvc.map(x=>Math.max(x.v,x.q)));
 
   $('#view').innerHTML = `
@@ -779,7 +784,8 @@ function drawEditor(){
       <label class="f span2">Student
         <div style="display:flex;gap:8px"><select id="cl" onchange="D.clientId=this.value"><option value="">— Select student —</option>${DB.clients.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}" ${D.clientId===c.id?'selected':''}>${esc(c.name)}</option>`).join('')}</select>
         <button class="btn" type="button" onclick="clientModal(null,id=>{D.clientId=id;drawEditor()})">${IC.plus}New</button></div></label>
-      <label class="f full-m">Course<select onchange="D.service=this.value;drawEditor()">${serviceOptions(D.service)}</select></label>
+      <label class="f full-m">Course<select onchange="pickCourse(this.value)">${serviceOptions(D.service)}</select></label>
+      ${isCustomCourse(D.service)?`<label class="f full-m">Custom course name *<input id="customCourse" value="${esc(D.service)}" oninput="D.service=this.value" placeholder="Type the course name"></label>`:''}
       <label class="f full-m">GST<select onchange="D.taxMode=this.value;drawTotals()">
         <option value="CGST_SGST" ${D.taxMode==='CGST_SGST'?'selected':''}>CGST + SGST (${DB.settings.gstRate/2}% + ${DB.settings.gstRate/2}%)</option>
         <option value="IGST" ${D.taxMode==='IGST'?'selected':''}>IGST (${DB.settings.gstRate}%)</option>
@@ -847,6 +853,7 @@ function addMsPay(k){ const m=D.milestones[k], t=calc(D).total; D.payments.push(
 function payInfo(){ const t=calc(D).total,p=paidOf(D); $('#payinfo').innerHTML=`Received <b>₹ ${inr2(p)}</b> · Balance <b>₹ ${inr2(t-p)}</b>`; }
 function saveDoc(preview){
   if(!D.clientId) return alert('Please select a student.');
+  D.service=(D.service||'').trim(); if(!D.service) return alert('Please type the course name.');
   if(!D.no.trim()) return alert('Please enter a number.');
   D.items = D.items.filter(i=>i.desc||i.amount);
   if(!D.items.length) return alert('Add at least one line item.');
