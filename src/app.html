@@ -39,6 +39,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .side nav a{display:flex;align-items:center;gap:12px;padding:11px 14px;border-radius:10px;color:#c9cdea;font-weight:600}
 .side nav a svg{width:18px;height:18px;flex:none}
 .side nav a:hover{background:rgba(255,255,255,.06);color:#fff}
+.side nav a.ext{margin-top:10px;border:1px solid rgba(255,255,255,.12)}
 .side nav a.active{background:var(--primary);color:#fff;box-shadow:0 8px 20px rgba(1,67,235,.35)}
 .side .foot{margin-top:auto;padding:18px 22px;font-size:12px;color:#7E86B1;border-top:1px solid rgba(255,255,255,.08)}
 .side .foot b{color:var(--yellow);font-weight:700}
@@ -377,6 +378,7 @@ body.locked .app,body.locked .mnav{display:none}
       <a href="#/quotations" data-r="quotations"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>Quotations</a>
       <a href="#/clients" data-r="clients"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11a3 3 0 1 0 0-6M22 21c0-3-2-5-5-5.5"/></svg>Students</a>
       <a href="#/settings" data-r="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</a>
+      <a class="ext" href="https://tekzow-billing-db.vercel.app/" target="_blank" rel="noopener" title="Open Tekzow Billing in a new tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 3h7v7M21 3l-9 9"/><path d="M19 14v5a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h5"/></svg>Tekzow Billing</a>
     </nav>
     <div class="tools">
       <button class="inst hide" onclick="installApp()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 3v12M7 10l5 5 5-5M4 21h16"/></svg>Install app</button>
@@ -1191,7 +1193,7 @@ async function installApp(){
 if('serviceWorker' in navigator && location.protocol.startsWith('http')) navigator.serviceWorker.register('sw.js').catch(()=>{});
 
 /* Mobile bottom nav */
-$('#mnav').innerHTML = $('#nav').innerHTML.replace('>Quotations<','>Quotes<');
+$('#mnav').innerHTML = $('#nav').innerHTML.replace('>Quotations<','>Quotes<').replace('>Tekzow Billing<','>Tekzow<');
 
 if(sessionOk()) unlock(); else lock();
 </script>
